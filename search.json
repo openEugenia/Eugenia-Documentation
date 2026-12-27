@@ -1,0 +1,549 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Eugenia",
+    "section": "",
+    "text": "Preface\nThis is the Eugenia book.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "intro.html",
+    "href": "intro.html",
+    "title": "General overview",
+    "section": "",
+    "text": "Knowledge base\nThe openEugenia project is an educational and social platform that combines knowledge, learning, and artificial intelligence. The project can be described along two dimensions: a personal dimension, where users build and reinforce their knowledge base; and a social dimension, where users connect with others based on shared knowledge.\nOn a more technical level, the project aims to invite users into the next generation of the internet (approaching current definitions of Web 3.0): a connected space where we are no longer subject to a centralized server holding all our information, and where users retain full sovereignty over their data. In this application, which embraces the decentralized web movement, users connect with their contacts through a peer-to-peer system and are supported by an ethical, non-intrusive artificial intelligence.\nopenEugenia is an open-source project that seeks to promote several philosophies and ethics, maintaining a strong connection to the noble pursuit of knowledge. When an application handles data as sensitive as an individual’s knowledge base, it must not use this data for commercial purposes, and the individual should always feel free and in control of their experience.\nIn the personal dimension, users construct their knowledge base. A knowledge base is a database made up of individual pieces of knowledge, each extracted from a source. Users’ sources are diverse: they can extract knowledge from articles, books, web pages, and in various formats such as plain text, PDF, image, audio, or video. To reduce the repetitive task of extracting knowledge, Eugenia—the user’s personal agent built on artificial intelligence algorithms—automatically suggests relevant knowledge extracted from sources provided by the user.\nA user is associated with a knowledge base. This knowledge base corresponds to a table in a database, one of whose attributes is the extracted knowledge. Each piece of knowledge is linked to a source, described below, as well as other attributes, including the level of mastery.",
+    "crumbs": [
+      "General overview"
+    ]
+  },
+  {
+    "objectID": "intro.html#sec-base-connaissance",
+    "href": "intro.html#sec-base-connaissance",
+    "title": "General overview",
+    "section": "",
+    "text": "Extraction from the user’s source\nUsers may wish to extract knowledge from various document sources. Knowledge may appear in a text document: a scientific article or academic lecture in PDF format, a Wikipedia page or any other website; an image containing text (e.g., an excerpt from a book), a presentation slide; or an audio or video document via transcription.\nExtracting data can be a heavy burden for the user. Eugenia, thanks to its understanding of natural language and other document types, can offer users the ability to extract the various pieces of knowledge they wish to preserve in their knowledge base.\n\n\nExtension of sources by Eugenia\nFrom the user’s documentation source, each piece of knowledge can be expanded. Eugenia can suggest additional sources to the user, who can accept them if relevant to the new knowledge, or reject them if not. This option is resource-intensive and will likely be offered sparingly.",
+    "crumbs": [
+      "General overview"
+    ]
+  },
+  {
+    "objectID": "intro.html#sec-renf-connaissance",
+    "href": "intro.html#sec-renf-connaissance",
+    "title": "General overview",
+    "section": "Knowledge reinforcement",
+    "text": "Knowledge reinforcement\nStill within this personal dimension, after submitting knowledge, users who wish to preserve it in their knowledge base may also want to reinforce it in their memory. For this, Eugenia can methodically quiz users on knowledge they have not yet mastered. In this model, knowledge that the user seems to have a better grasp of will not be reinforced as often as knowledge that is less well mastered.\nEach piece of knowledge, linked to a user, is associated with a score indicating the level of mastery. This score can be seen as a number ranging from \\(0\\) to \\(1\\), where a score close to \\(0\\) indicates low mastery and a score close to \\(1\\) indicates high mastery. This score is regularly updated using two methods: verification of mastery and aging of knowledge over time.\n\nKnowledge assessment\nUsers may wish to check their mastery of all or part of their knowledge base at any time. To do so, they can begin a knowledge reinforcement session by initiating a discussion on the desired topic with Eugenia. From the selected topic, the agent asks questions about knowledge that users are likely less familiar with, helping to refresh their mastery and assess progress.\nFor a given piece of knowledge, the assistant asks the user a question, the answer to which, denoted \\(r\\), is expected and corresponds to the knowledge. Recall that each piece of knowledge is associated with a mastery score, denoted \\(s\\) (where \\(0 \\le s \\le 1\\)). The user provides their answer, denoted \\(r'\\). The assistant compares the user’s answer \\(r'\\) to the expected answer \\(r\\) and, based on this comparison, calculates a new mastery score \\(s'\\), as well as a semantic analysis showing the differences between the user’s answer and the expected answer. This requires more detailed expertise in updating the mastery score, but for example, the current score could be updated as follows: \\[s = \\frac{s + s'}{2}\\] This gives equal weight to historical mastery and the latest assessment. If the latest assessment is poor, the user will soon be asked to test their knowledge again. Otherwise, the score improves and Eugenia will prioritize other areas of knowledge with lower scores before returning to this area, which is now better mastered.\n\n\nKnowledge aging\nAnother factor affecting the mastery score is time. Again, this part requires more detailed expertise. Currently, we can imagine a knowledge aging factor, denoted by \\(f\\) (where \\(0 \\le f \\le 1\\)). Periodically, the knowledge mastery score \\(s\\) would be impacted by the aging factor, as follows: \\[s = s \\cdot f\\] \\(f\\) would also evolve over time and with the number of correct answers provided for this knowledge: the more stable the mastery of a piece of knowledge appears to be over time, the less aging is necessary.",
+    "crumbs": [
+      "General overview"
+    ]
+  },
+  {
+    "objectID": "intro.html#sec-reseau-social",
+    "href": "intro.html#sec-reseau-social",
+    "title": "General overview",
+    "section": "Social network",
+    "text": "Social network\nIn the more community-oriented dimension, Eugenia can match users based on the similarity of their knowledge. Thus, users can connect with others who have overlapping knowledge, expanding their knowledge base with insights from others.\n\nScope of a user’s knowledge\nIndividually, each user is free to declare their new knowledge as public or private. Private knowledge only appears within the user’s restricted context and no other user can access it, not even the agent through its user knowledge base matching algorithm. If the user wishes to make a piece of knowledge public, it will be accessible from the outside world: other users and Eugenia.\n\n\nCommunity aspects\nOnce the scope of knowledge has been defined by users, Eugenia can match users by comparing the public part of their knowledge bases and observing intersections. It is not only interesting to extract intersections of knowledge, but also to suggest what complementary knowledge users can offer each other: if two users have a certain amount of knowledge in common, then their complementary knowledge may also be of mutual interest.\n\n\nKnowledge sharing\nLike existing social networks, we can imagine a feed of the latest knowledge acquired or reinforced by users connected to oneself, as suggested by Eugenia. This feed also displays suggestions for new links with other users, as well as suggestions for knowledge that may be of interest.\nA rewards or trophy system could also be envisioned. This system would encourage users to regularly review their knowledge. These rewards would complement the global news feed.\n\n\nImprovement of knowledge and sources\nAnother strength of this community aspect is the reinforcement of knowledge itself. The user alone, even with the help of their agent, is not always sufficient to verify the knowledge stored in their knowledge base. Thus, another aspect of the community would be to continuously improve knowledge, as it can be altered by individual biases or, simply, by time. Other users would thus be an additional force for strengthening both the knowledge and the sources. Just as Wikipedia allows with its articles, this would give rise to versioning of knowledge. A user would be able to modify a piece of knowledge, creating an alert for other users who also have this knowledge and allowing them to accept or reject the update.\n\n\nVirtual users interpreted by Eugenia\nThe idea of what a user is, within the community spirit of Eugenia, could gain a level of abstraction. Currently, we have only introduced human users in connection with their knowledge base. We can also imagine virtual users. These virtual users would also be associated with a knowledge base, representing a specific domain or subdomain of the knowledge offered by the platform. These virtual users could be authors, historical figures, or entities that also represent knowledge in the same way (for example, a library, as proposed in Discussion à propos de bibliothèque augmentée). Just as human users can communicate with each other, we could offer the possibility of communicating with these virtual users to ask them about their knowledge. These users would be interpreted by Eugenia to create the interface between these user abstractions.",
+    "crumbs": [
+      "General overview"
+    ]
+  },
+  {
+    "objectID": "philosophy_ethics.html",
+    "href": "philosophy_ethics.html",
+    "title": "Philosophy and Ethics",
+    "section": "",
+    "text": "1. Education and Empowerment\nThe openEugenia project is guided by a set of core philosophies and ethical principles:\nopenEugenia is fundamentally an educational and social platform. It empowers users to build, reinforce, and share their knowledge, supporting both personal growth and collective learning. The platform is designed to foster curiosity, critical thinking, and lifelong learning.",
+    "crumbs": [
+      "Philosophy and Ethics"
+    ]
+  },
+  {
+    "objectID": "philosophy_ethics.html#dual-dimensions-personal-and-social",
+    "href": "philosophy_ethics.html#dual-dimensions-personal-and-social",
+    "title": "Philosophy and Ethics",
+    "section": "2. Dual Dimensions: Personal and Social",
+    "text": "2. Dual Dimensions: Personal and Social\nThe project operates along two complementary dimensions:\n\nPersonal: Each user constructs and strengthens their own knowledge base, supported by intelligent tools that facilitate learning and memory reinforcement.\nSocial: Users connect and collaborate based on shared or complementary knowledge, creating a network for exchange and mutual enrichment.",
+    "crumbs": [
+      "Philosophy and Ethics"
+    ]
+  },
+  {
+    "objectID": "philosophy_ethics.html#decentralization-and-data-sovereignty",
+    "href": "philosophy_ethics.html#decentralization-and-data-sovereignty",
+    "title": "Philosophy and Ethics",
+    "section": "3. Decentralization and Data Sovereignty",
+    "text": "3. Decentralization and Data Sovereignty\nopenEugenia embraces the principles of the decentralized web (Web 3.0), moving away from centralized servers and giving users full sovereignty over their data. Users connect via peer-to-peer systems, ensuring that personal knowledge remains under their control and is not exploited for commercial gain.",
+    "crumbs": [
+      "Philosophy and Ethics"
+    ]
+  },
+  {
+    "objectID": "philosophy_ethics.html#open-source-and-transparency",
+    "href": "philosophy_ethics.html#open-source-and-transparency",
+    "title": "Philosophy and Ethics",
+    "section": "4. Open Source and Transparency",
+    "text": "4. Open Source and Transparency\nThe project is open-source, promoting transparency, collaboration, and community-driven development. Anyone can audit, contribute to, or adapt the platform, ensuring that its evolution serves the interests of its users and the broader public good.",
+    "crumbs": [
+      "Philosophy and Ethics"
+    ]
+  },
+  {
+    "objectID": "philosophy_ethics.html#ethical-artificial-intelligence",
+    "href": "philosophy_ethics.html#ethical-artificial-intelligence",
+    "title": "Philosophy and Ethics",
+    "section": "5. Ethical Artificial Intelligence",
+    "text": "5. Ethical Artificial Intelligence\nArtificial intelligence within openEugenia is designed to be ethical and non-intrusive. AI acts as a supportive agent—never as an authority—respecting user autonomy, privacy, and consent at all times.",
+    "crumbs": [
+      "Philosophy and Ethics"
+    ]
+  },
+  {
+    "objectID": "philosophy_ethics.html#respect-for-privacy-and-non-commercial-use",
+    "href": "philosophy_ethics.html#respect-for-privacy-and-non-commercial-use",
+    "title": "Philosophy and Ethics",
+    "section": "6. Respect for Privacy and Non-Commercial Use",
+    "text": "6. Respect for Privacy and Non-Commercial Use\nHandling sensitive knowledge data requires the highest ethical standards. openEugenia commits to:\n\nNever using personal knowledge data for commercial purposes.\nEnsuring users always feel free, respected, and in control of their experience.\nProviding clear choices regarding the visibility and sharing of knowledge.",
+    "crumbs": [
+      "Philosophy and Ethics"
+    ]
+  },
+  {
+    "objectID": "philosophy_ethics.html#commitment-to-the-pursuit-of-knowledge",
+    "href": "philosophy_ethics.html#commitment-to-the-pursuit-of-knowledge",
+    "title": "Philosophy and Ethics",
+    "section": "7. Commitment to the Pursuit of Knowledge",
+    "text": "7. Commitment to the Pursuit of Knowledge\nThe project maintains a strong connection to the noble pursuit of knowledge, valuing accuracy, openness, and the continuous improvement of both individual and collective understanding.\n\nThese principles form the ethical foundation of openEugenia, guiding all technical and social aspects of the platform.",
+    "crumbs": [
+      "Philosophy and Ethics"
+    ]
+  },
+  {
+    "objectID": "functional_doc/0_intro.html",
+    "href": "functional_doc/0_intro.html",
+    "title": "Functional Documentation",
+    "section": "",
+    "text": "The functional documentation is a key element of the Eugenia project. Its purpose is to precisely describe all the expected features of the application from a conceptual perspective. It aims to consolidate the knowledge of the various contributors. In parallel with this section, the next part provides the technical documentation, detailing all the requirements for implementation.\nIn the first sections, we describe how the knowledge base is created (Section @#sec-knowledge-extraction), updated (Section 3  Knowledge Reinforcement and Memorization) and presented through the user’s personal interface (Section 2  User’s Personal Wiki). In the last sections (4  Extension to a Social Network, 5  Everything is a Discussion and 6  Other Social Tools), we explore how this simple user interface can be extended to a broader network of users and what similarity principles are used to connect their topics of interest and themselves.\nThroughout these descriptions, various definitions are provided. The first appears below and defines what Eugenia is.\n\nDefinition 1 (Eugenia) Beyond being the name of the project, Eugenia is the user’s assistant. It is an interface, connected to various artificial intelligence algorithms, designed to simplify user requests.\n\nIn the following sections, we outline the implications of Eugenia.",
+    "crumbs": [
+      "Functional Documentation"
+    ]
+  },
+  {
+    "objectID": "functional_doc/1_knowledge_extraction.html",
+    "href": "functional_doc/1_knowledge_extraction.html",
+    "title": "1  Knowledge Extraction",
+    "section": "",
+    "text": "1.1 Atomic Knowledge\nRegarding the user experience, this section focuses on describing how the user experience unfolds from the personal interface (no connection with the rest of the Eugenia network is made here).\nThis definition is a formal representation which, in practice, may not be strictly followed by users. Nevertheless, we assume that atomic knowledge is the most minimal form that users can extract from their information sources.\nKnowledge extraction is performed from text. If the user uploads an attachment (such as a PDF, audio, or video), it is first converted to text. Once this text is input into Eugenia’s knowledge extraction tool, the assistant highlights initial pieces of knowledge that may interest the user. The user is free to highlight additional knowledge they wish to add to their knowledge base or to split/refine overly broad knowledge suggested by Eugenia.\nOnce the knowledge is highlighted, the user can review and select which pieces to add to their knowledge base.\nWe can see that extracting knowledge, piece by piece, requires reintroducing context for each one: it is necessary to do so to ensure that atomic knowledge is understandable on its own; for example, Lilith is repeated. Thus, for each extraction, it is important to retain both the atomic knowledge itself and the part on which the user will be questioned. Additionally, Eugenia can directly suggest a sample question for the user, as well as a title and categorization for this knowledge.\nWe further explain the importance for users to provide sources for their atomic knowledge, making their content public and shareable with the Eugenia network. For each source, in addition to a description visible to all, the user can attach a personal file for easy access to their information source.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Knowledge Extraction</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/1_knowledge_extraction.html#atomic-knowledge",
+    "href": "functional_doc/1_knowledge_extraction.html#atomic-knowledge",
+    "title": "1  Knowledge Extraction",
+    "section": "",
+    "text": "Definition 1.1 (Atomic Knowledge) Atomic knowledge is a simple, precise, and independent statement or assertion about a fact, rule, relationship, or concept that can be understood without requiring additional, unstated contextual knowledge. It serves as a fundamental building block in the structuring or modeling of knowledge.\n\n\n\n\n\nExample 1.1 (Highlighting Atomic Knowledge) From the original text, a list of bolded elements is extracted as examples of knowledge to be captured:\n\nLilith is a female demon from Jewish tradition, who represents a deity of Mesopotamian origin. In Jewish legends that spread during the Middle Ages, Lilith is presented according to the Alphabet of Ben Sira as Adam’s first wife, before Eve.\n\nHere is the extraction, item by item, as atomic knowledge:\n\nLilith is a female demon from Jewish tradition who represents a deity of Mesopotamian origin\nLilith is a female demon from Jewish tradition\nLilith represents a deity of Mesopotamian origin\nIn Jewish legends that spread during the Middle Ages, Lilith is presented according to the Alphabet of Ben Sira as Adam’s first wife, before Eve.\n\n\n\n\nDefinition 1.2 (Source) A source is the origin or medium from which information or knowledge is derived. It allows for the verification, contextualization, or justification of the validity of that knowledge. Sources can take many forms: publications, websites, Wikipedia, etc.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Knowledge Extraction</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/1_knowledge_extraction.html#categorization",
+    "href": "functional_doc/1_knowledge_extraction.html#categorization",
+    "title": "1  Knowledge Extraction",
+    "section": "1.2 Categorization",
+    "text": "1.2 Categorization\n\nDefinition 1.3 (Categorization) Categorization is the methodological process of grouping knowledge into distinct sets (categories) based on shared characteristics, to facilitate their understanding, processing, searching, or use.\n\nThe Table Table 1.1 presents a list of default categories available to all users:\n\n\n\nTable 1.1: List of default categories available to users\n\n\n\n\n\n\n\n\n\n\nArts and Culture\nEconomy and Finance\nGeography\n\n\nHistory\nLanguages and Linguistics\nMedicine and Health\n\n\nMilitary and Defense\nNature and Environment\nPhilosophy and Thought\n\n\nReligion and Beliefs\nScience\nSociety and Social Sciences\n\n\nSports and Leisure\nTechnology\nTransport\n\n\n\n\n\n\n\n\n\n\n\n\nWarningDefault category list\n\n\n\nShould this list be expanded, reduced, or modified?\n\n\nThese are provided as examples at the highest level of the user’s profile hierarchy. Users can also propose their own (sub)categories. Users are free to create their own global categories as well as subcategories. Eugenia will also be able to suggest the user’s personal categories directly.\n\n\n\n\n\n\nWarningCategory depth level\n\n\n\nShould a certain depth level for categories be defined? Some users might create a very large number of subcategories, making the system cumbersome. Similarly, should the breadth of category trees and subtrees be restricted?\n\n\n\nExample 1.2 (Suggesting Title, Question, and Categorization from Atomic Knowledge) From the atomic knowledge:\n\nLilith is a female demon from Jewish tradition who represents a deity of Mesopotamian origin\n\nwhere the learning target is “Lilith”, the following data is automatically inferred and suggested to the user:\n\n\n\n\n\n\n\ntitle:\nLilith\n\n\ncategory:\nReligion and Beliefs\n\n\nquestion:\nWhat is the name of the female demon from Jewish tradition who represents a deity of Mesopotamian origin?\n\n\n\n\nOnce the tuple1 \\((\\text{knowledge}, \\text{title}, \\text{category}, \\text{question})\\) is constructed, it is added to the user’s knowledge base. We define what a knowledge base is in the next section (Chapter 2).\nIn Chapter 3, we describe the behavior associated with knowledge reinforcement offered to the user and its impact on their knowledge base. It should also be noted that each entry in the user’s knowledge base can be extended with a list of sources for that knowledge.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Knowledge Extraction</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/1_knowledge_extraction.html#footnotes",
+    "href": "functional_doc/1_knowledge_extraction.html#footnotes",
+    "title": "1  Knowledge Extraction",
+    "section": "",
+    "text": "A tuple is an ordered data structure that groups a fixed number of elements, each with a defined position and potentially of different types.↩︎",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Knowledge Extraction</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/2_wiki.html",
+    "href": "functional_doc/2_wiki.html",
+    "title": "2  User’s Personal Wiki",
+    "section": "",
+    "text": "2.1 Knowledge Base\nBuilding on the definitions of atomic knowledge and their categorization, we can visualize our knowledge as a hierarchical knowledge base.\nThis formulation allows us to introduce a new perspective on the user profile: a personal wiki.\nThe process of completing the descriptions for each of the user’s sub-wikis is automated by Eugenia. This provides descriptive snippets for the user’s knowledge, from the most granular to the most global. As a result, the user can intuitively explore their personal wiki and discover their knowledge.\nThis personal wiki view offers users an initial way to observe their knowledge at varying levels of granularity. It allows them to better contemplate their universe of knowledge and, subsequently, provides a foundation for a social network format (described in the next section).",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>User's Personal Wiki</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/2_wiki.html#knowledge-base",
+    "href": "functional_doc/2_wiki.html#knowledge-base",
+    "title": "2  User’s Personal Wiki",
+    "section": "",
+    "text": "Definition 2.1 (Knowledge Base) A user’s knowledge base is a collection of tuples, each representing an atomic piece of knowledge. Extending the basic data tuple \\((\\text{knowledge}, \\text{title}, \\text{category}, \\text{question})\\), the following additional information is associated:\n\n\n\n\n\n\n\nmastery:\na value between \\(0\\) and \\(1\\) representing the user’s mastery of the knowledge; the default value is \\(0.5\\)\n\n\nfailure date:\nthe date of the user’s last failure; initially set to the date of addition\n\n\ndecay:\na value between \\(0\\) and \\(1\\) representing the daily decay of the mastery value",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>User's Personal Wiki</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/2_wiki.html#personal-wiki",
+    "href": "functional_doc/2_wiki.html#personal-wiki",
+    "title": "2  User’s Personal Wiki",
+    "section": "2.2 Personal Wiki",
+    "text": "2.2 Personal Wiki\nA personal wiki is a navigation interface that enables a user to explore, organize, and annotate their knowledge in a hierarchical structure. It is based on the categorization of atomic knowledge and takes the form of a knowledge tree. Through this personal wiki, the user can navigate between different knowledge categories—also called sub-wikis—each with a description summarizing the knowledge it contains.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>User's Personal Wiki</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/2_wiki.html#footnotes",
+    "href": "functional_doc/2_wiki.html#footnotes",
+    "title": "2  User’s Personal Wiki",
+    "section": "",
+    "text": "It may seem that this example is completely unrelated to the previous one with Lilith, but that’s not the case. Lilith is also known for her connection to a celestial body—the (Black) Moon. Thus, the examples are not so far apart.↩︎",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>User's Personal Wiki</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/3_reinforcement.html",
+    "href": "functional_doc/3_reinforcement.html",
+    "title": "3  Knowledge Reinforcement and Memorization",
+    "section": "",
+    "text": "3.1 A Quiz System\nIn this section, we focus on reinforcing the user’s knowledge using Eugenia. We first look at the context in which the user is quizzed, then explain how each answer updates their knowledge base and associated scores such as mastery or decay.\nTo help users reinforce their knowledge, a quiz system is provided in the form of a conversation between the user and Eugenia. Figure 3.1 illustrates this process as a sequence diagram. The user selects a category or subcategory in which they want to improve. Once selected, Eugenia identifies the areas where the user’s mastery is weakest, sorting knowledge items in ascending order of mastery for questioning. Eugenia then asks the user about the first item on the list. The user answers to the best of their ability. In the background, Eugenia compares the user’s answer to the expected answer from their knowledge base, then provides feedback and a score reflecting the user’s mastery of that knowledge. The feedback should be thorough, highlighting both missing and unnecessary information in the user’s response.\nIn this example, Eugenia informs the user about the inaccuracy in their spelling and the incorrect extension of the answer. The score for this response is estimated at \\(30\\%\\) of the expected response.\nAfter this feedback, the user’s knowledge base is updated as described below. Once this first exchange (question, answer, feedback, and score) is complete, the quiz continues with the remaining questions until the list is exhausted.\nBefore or after the list is completed, the user is free to start a new quiz on the same topic, using the current mastery scores and the new resulting order.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Knowledge Reinforcement and Memorization</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/3_reinforcement.html#a-quiz-system",
+    "href": "functional_doc/3_reinforcement.html#a-quiz-system",
+    "title": "3  Knowledge Reinforcement and Memorization",
+    "section": "",
+    "text": "---\nconfig:\n  theme: redux-color\n---\nsequenceDiagram\n  actor User as User\n  actor Eugenia as Eugenia\n  User -&gt;&gt; Eugenia: Selects a category\n  Eugenia -&gt;&gt; Eugenia: Sorts questions and knowledge by increasing mastery\n  loop Quiz\n    Eugenia -&gt;&gt; User: Asks a question\n    User -&gt;&gt; Eugenia: Answers the question\n    Eugenia -&gt;&gt; Eugenia: Compares the user's answer to the answer in the database\n    Eugenia -&gt;&gt; User: Returns feedback and a score\n  end\n\n\n\n\n\n\n\n\nFigure 3.1: Quiz interaction between a user and Eugenia\n\n\n\n\n\nExample 3.1 (Question, Answer, and Feedback from Eugenia) The following table gives an example with an atomic knowledge item, the question asked, the minimal expected answer, and the user’s answer:\n\n\n\n\n\n\n\n\natomic knowledge :\nLilith is a female demon from Jewish tradition, originally based on a Mesopotamian deity\n\n\nquestion :\nWhat is the name of the female demon from Jewish tradition who is based on a Mesopotamian deity?\n\n\nminimal expected answer :\nLilith\n\n\nuser answer :\nI think the answer is: Lilite la Pépite\n\n\n\n\nBased on this exchange, here is the feedback and score Eugenia might provide:\n\n\n\n\n\n\n\n\nfeedback :\nThe answer is incorrect: Lilith was the expected answer. Your answer is misspelled and the added part does not exist.\n\n\nscore :\n\\(0.3\\)",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Knowledge Reinforcement and Memorization</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/3_reinforcement.html#updating-the-knowledge-base-after-each-feedback",
+    "href": "functional_doc/3_reinforcement.html#updating-the-knowledge-base-after-each-feedback",
+    "title": "3  Knowledge Reinforcement and Memorization",
+    "section": "3.2 Updating the Knowledge Base After Each Feedback",
+    "text": "3.2 Updating the Knowledge Base After Each Feedback\nAfter each evaluation by Eugenia for a knowledge item, the mastery score for that item is updated with the score given to the user. Below, we define a method for updating the average.\n\nDefinition 3.1 (Exponential Moving Average) The exponential moving average (or simple exponential smoothing) is a method for smoothing time series data by calculating a weighted average of past observations, giving exponentially decreasing weight to older values. Let:\n\n\\(S_t\\): the smoothed value (or exponential moving average) at time \\(t\\)\n\\(x_t\\): the observed value at time \\(t\\)\n\\(\\alpha \\in [0,1]\\): the smoothing coefficient\n\nThe recurrence formula is:\n\\[ S_t = \\alpha \\cdot x_t \\; + \\; (1 - \\alpha) \\cdot S_{t-1} \\]\n\nIn the following example, we apply this averaging operator to update the user’s knowledge with the latest feedback.\n\nDefinition 3.2 (Updating a Knowledge Item) Let \\(c\\) be an atomic knowledge item from a user’s knowledge base, for which a new evaluation and associated score \\(x \\in [0, 1]\\) have been received. The mastery score for this knowledge is updated using an exponential moving average. In this example, we set \\(\\alpha = \\tfrac{1}{2}\\) and simplify the historical states to a single variable \\(c_{\\text{mastery}}\\), which holds the last average and is updated as follows:\n\\[ c_{\\text{mastery}} \\leftarrow \\tfrac{1}{2} \\cdot c_{\\text{mastery}} \\; + \\; \\tfrac{1}{2} \\cdot x \\]\nApplying this formula, here is an example of how \\(c_{\\text{mastery}}\\) evolves with \\(\\alpha = \\tfrac{1}{2}\\) over \\(10\\) iterations:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIteration\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n\n\n\n\n\\(x\\)\n–\n1.0\n0.8\n0.6\n1.0\n0.0\n0.5\n0.9\n0.7\n0.4\n1.0\n\n\n\\(c_{\\text{mastery}}\\)\n0.00\n0.50\n0.65\n0.62\n0.81\n0.40\n0.45\n0.67\n0.68\n0.54\n0.77\n\n\n\n\nThis averaging method gives equal weight to the latest evaluation and the historical average for a given knowledge item.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Knowledge Reinforcement and Memorization</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/3_reinforcement.html#sec-kn-base-decay",
+    "href": "functional_doc/3_reinforcement.html#sec-kn-base-decay",
+    "title": "3  Knowledge Reinforcement and Memorization",
+    "section": "3.3 Knowledge Base Decay",
+    "text": "3.3 Knowledge Base Decay\nWithout reinforcement, knowledge tends to fade or lose reliability over time. To reflect this natural process, a decay mechanism is introduced: each knowledge item’s mastery score gradually decreases unless it is regularly reviewed or practiced. This encourages consolidation through repetition and helps identify potentially forgotten knowledge.\n\nDefinition 3.3 (Decay Operator) Decay is an operation that gradually reduces a value over time, in the absence of new data, by multiplying it by a forgetting factor \\(\\beta \\in [0,1]\\). This decrease reflects a natural loss of validity or reliability, especially when the knowledge has not been used, checked, or reinforced recently.\nLet:\n\n\\(S_t\\): the average value at time \\(t\\)\n\\(\\beta_t\\): the forgetting factor at time \\(t\\)\n\nThe recurrence formula is:\n\\[ S_t \\leftarrow \\beta_t \\cdot S_{t-1} \\]\n\nWith \\(\\beta \\in [0,1]\\), typically:\n\nif \\(\\beta = 0.99\\), forgetting is very slow;\nif \\(\\beta = 0.9\\), forgetting is faster.\n\nThis decay can be applied at each time unit (e.g., daily, weekly, or per session), as long as no new evaluation has been received. Based on a draft study (Appendix 14), we propose using days as the time unit and defining \\(\\beta_t\\) as an inverse function:\n\\[ \\beta_t = 1 - \\dfrac{0.05}{1 + t} \\] for \\(t \\in {0, 1, 2, 3, \\dots}\\), representing the number of days since the user last correctly answered and retained the knowledge item. Thus, if the user answered correctly (\\(x=1\\)) on day \\(t\\) since their last failure (\\(\\text{today} - c_{\\text{failure date}}\\)) for a knowledge item \\(c\\), the updates are:\n\\[c_{\\text{mastery}} \\gets \\frac{c_{\\text{mastery}} + x}{2}\\] \\[c_{\\text{decay}} \\gets 1 - \\frac{0.05}{1+t}\\]\n\nExample 3.2 (Updating and Decaying Knowledge Over Time) To illustrate the previous formulas, let’s observe how a knowledge item’s mastery score evolves over time in the following figure:\n\nCode\nimport matplotlib.pyplot as plt\nimport numpy as np\n\n# Parameters\ninitial_mastery = 0.5\ndays = np.arange(0, 32)\nalpha = 0.5\nevaluation_days = [1, 3, 7, 15, 31]\n\n# New rule: beta(t) is updated only on a correct answer\ndef beta_static(t):\n    return 1 - 0.05 / (1 + t)\n\n# Simulation: correct answers on specific days\nobservation_values = [1 if t in evaluation_days else None for t in days]\n\n# Initialization\nmastery_selective_beta = [initial_mastery]\n\nfor t in range(1, len(days)):\n    if observation_values[t] is not None:\n        # Update on correct evaluation\n        beta_val = beta_static(t)\n        new_value = (alpha * observation_values[t] + (1 - alpha) * mastery_selective_beta[-1]) * beta_val\n    else:\n        # Decay with beta based on t since last correct answer\n        new_value = beta_val * mastery_selective_beta[-1]\n    mastery_selective_beta.append(new_value)\n\n\nplt.figure(figsize=(7, 4))\n\n# Add comparison curves\nfor i, t_day in enumerate([0, *evaluation_days]):\n  # Add a comparison curve: pure decay without new evaluation\n  mastery_decay_static = [mastery_selective_beta[t_day]]\n  beta_val = beta_static(t_day)\n  for t in days[t_day+1:]:\n      new_value = beta_val * mastery_decay_static[-1]\n      mastery_decay_static.append(new_value)\n\n  plt.plot(days[t_day:], mastery_decay_static, label=\"Without new evaluations\" if i == 0 else None, linestyle='--', color='red')\n\n# Main curve\nplt.plot(days, mastery_selective_beta, label=\"With β regularly updated (correct answers •)\", color='green', marker='o', markersize=4)\n\n# Mark correct evaluations\nfor t, val in enumerate(observation_values):\n    if val is not None:\n        plt.plot(t, mastery_selective_beta[t], marker='o', color='black')\n\n# plt.title(\"Evolution of mastery score with and without re-evaluations\")\nplt.xlabel(\"Days\")\nplt.ylabel(\"Mastery score\")\nplt.ylim(0, 1)\nplt.grid(True, linestyle=\":\", linewidth=0.7)\nplt.legend()\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 3.2: Evolution of a knowledge item’s mastery score over time\n\n\n\nRegularly, the user is quizzed by Eugenia about this knowledge, and we can observe how their score progresses with each update (the green curve, with black dots marking correct answers).\nThe red curves represent scenarios where the user does not retake the quiz with Eugenia; we can see how the mastery score would decay in these cases.\nNote that all these curves are subject to decay, and the more consecutive correct answers the user accumulates, the slower the decay becomes.\nFinally, the case where the user answers incorrectly is not shown in this graph, as it would simply reset to the initial state (the first value at \\(0.5\\)).\n\n\n\n\n\n\n\nWarning\n\n\n\nDo you think the progression of the mastery score is appropriate? The algorithm can be adjusted if needed.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Knowledge Reinforcement and Memorization</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/4_toward_social_network.html",
+    "href": "functional_doc/4_toward_social_network.html",
+    "title": "4  Extension to a Social Network",
+    "section": "",
+    "text": "4.1 Scope of Atomic Knowledge\nThe move toward a social network emerges naturally when knowledge is structured as trees, reinforcement algorithms are implemented, and AI is used to semantically compare answers. This last principle can be extended collectively: beyond asking Eugenia to judge the equivalence between two answers, we can also ask it to identify, among all user wikis, the one most similar to my current thinking or to one of my own wikis. In this way, a knowledge-based social network emerges, where everyone can broaden their horizons by drawing on the knowledge of others and enriching their own knowledge base.\nTo define what the Eugenia social network will be, we first clarify the concept of the scope of a user’s atomic knowledge, then introduce the principle of similarity between user wikis, before exploring different representations inspired by other social networks, adapted to our environment (Chapter 5 and Chapter 6).\nThe scope of a user’s atomic knowledge can be defined along several axes, combining explicit choices and automation based on mastery:\nThis flexible scope management allows users to protect ongoing learning while showcasing mastered knowledge to the community. As the scope of atomic knowledge changes, summaries of each user wiki are updated accordingly.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Extension to a Social Network</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/4_toward_social_network.html#scope-of-atomic-knowledge",
+    "href": "functional_doc/4_toward_social_network.html#scope-of-atomic-knowledge",
+    "title": "4  Extension to a Social Network",
+    "section": "",
+    "text": "Manual scope: Each atomic knowledge item can be marked as private (visible only to the user) or public (shareable with the network), according to the user’s preference. Options like “friends” or “group” visibility can also be considered.\nAutomatic scope based on mastery: If the mastery score of a knowledge item falls below a certain threshold (e.g., 50%), it automatically becomes private and is no longer visible to other users or included in community suggestions. When mastery rises above the threshold, the knowledge can become public again (or the user may be prompted to republish it).",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Extension to a Social Network</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/4_toward_social_network.html#similarity-between-user-wikis",
+    "href": "functional_doc/4_toward_social_network.html#similarity-between-user-wikis",
+    "title": "4  Extension to a Social Network",
+    "section": "4.2 Similarity Between User Wikis",
+    "text": "4.2 Similarity Between User Wikis\nTo compare two user wikis, all important information from each wiki—such as titles, descriptions, and public knowledge—is gathered. This content is then transformed into a digital fingerprint, called a vector, using an AI model specialized in language understanding. By comparing these vectors, we can measure how similar the two wikis are. The higher this measure, the more the users share interests or closely related knowledge.\nThis approach enables, for example, connecting people with similar profiles, recommending complementary information, or visually representing the social network as a map where links between users are stronger or weaker depending on their semantic proximity.\nThe principle of semantic similarity is about measuring how closely two pieces of content resemble each other in meaning, representing them as vectors in a mathematical space.\n\n4.2.1 Principle of Similarity (Vector-Based)\n\nDefinition 4.1 (Semantic Similarity) Semantic similarity measures how close two pieces of content (texts, knowledge, wikis, etc.) are in meaning by representing them as vectors in a high-dimensional space. This vector representation is obtained using embedding models (see Section 8.2), which transform each content into a point in the vector space.\nTo compare two contents, we calculate the distance or similarity between their vectors (for example, using dot product or cosine distance). The higher the similarity, the closer the contents are semantically.\n\nVector databases allow efficient indexing and searching of these vectors at scale. For any given content, it is possible to quickly find the most similar items in the database, facilitating connections between users, wikis, or sources sharing similar themes or knowledge.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Extension to a Social Network</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/5_discussion.html",
+    "href": "functional_doc/5_discussion.html",
+    "title": "5  Everything is a Discussion",
+    "section": "",
+    "text": "5.1 Scope of Discussions\nIn the Eugenia network, every element—whether a wiki, an atomic knowledge item, or a source—can become the starting point for a discussion, debate, or comment. This approach transforms the platform into a dynamic space for exchange and collaborative knowledge building.\nEach discussion has a defined scope:",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Everything is a Discussion</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/5_discussion.html#scope-of-discussions",
+    "href": "functional_doc/5_discussion.html#scope-of-discussions",
+    "title": "5  Everything is a Discussion",
+    "section": "",
+    "text": "Private: Only the owner of the knowledge (or wiki/source) or the discussion. This allows for personalized exchanges, clarification requests, or confidential feedback.\nPublic: Anyone interested can participate, comment, or enrich the discussion. This encourages collective intelligence, collaborative correction, and the emergence of diverse viewpoints.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Everything is a Discussion</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/5_discussion.html#role-of-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220657567656e6961203e7d7d-in-discussions",
+    "href": "functional_doc/5_discussion.html#role-of-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220657567656e6961203e7d7d-in-discussions",
+    "title": "5  Everything is a Discussion",
+    "section": "5.2 Role of Eugenia in Discussions",
+    "text": "5.2 Role of Eugenia in Discussions\nEugenia can participate in any discussion by providing answers, summaries, or suggestions, drawing on the information it has access to (public knowledge, discussion history, associated sources). It can:\n\nClarify a concept or rephrase an explanation.\nSuggest links to related knowledge or sources.\nGenerate summaries or syntheses of the exchanges.\nPropose extracting new knowledge from the discussion.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Everything is a Discussion</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/5_discussion.html#the-virtuous-cycle-of-knowledge",
+    "href": "functional_doc/5_discussion.html#the-virtuous-cycle-of-knowledge",
+    "title": "5  Everything is a Discussion",
+    "section": "5.3 The Virtuous Cycle of Knowledge",
+    "text": "5.3 The Virtuous Cycle of Knowledge\nEach discussion can give rise to new atomic knowledge, which can in turn be categorized, discussed, or enriched by the community. This continuous cycle—extraction, discussion, enrichment, validation—drives the dynamic evolution of both the collective and personal knowledge bases.\nThus, discussion is not just a comment, but a driver of learning, validation, and innovation within the Eugenia network.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Everything is a Discussion</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/5_discussion.html#intelligent-notification-system",
+    "href": "functional_doc/5_discussion.html#intelligent-notification-system",
+    "title": "5  Everything is a Discussion",
+    "section": "5.4 Intelligent Notification System",
+    "text": "5.4 Intelligent Notification System\nTo boost engagement and support users in their learning journey, Eugenia includes an intelligent notification system. This system aims to inform users in a relevant and personalized way, without overwhelming them.\n\n5.4.1 Types of Notifications\n\nReview reminders: Automatic notifications when certain knowledge items approach a critical threshold of decay or low mastery, based on the user’s review habits.\nKnowledge addition suggestions: Recommendations to enrich the knowledge base, for example after importing a new document.\nCommunity interactions: Alerts when others respond to your comments, join a discussion you started, or suggest improvements to your public knowledge.\nKnowledge adoption: Notification when one of your public knowledge items is added to another user’s base, highlighting your contribution to the community.\nChallenges and badges: Information about new badges earned, milestones reached, or personalized challenges received.\nSocial suggestions: Proposals for new connections with semantically similar users, or discussions likely to interest you.\n\n\n\n5.4.2 Personalization and Notification Management\nUsers can configure the frequency, type, and channel (app, email, mobile push) of notifications to maintain a balance between support and comfort.\n\n\n5.4.3 Example Scenarios\n\n“It’s time to review the Philosophy and Thought category: 3 knowledge items are at risk of being forgotten.”\n“Thomas replied to your comment on the knowledge ‘Lilith.’”\n“Your knowledge ‘Krebs Cycle’ was added by 2 new users this week.”\n“New badge unlocked: ‘Knowledge Explorer’!”\n\nThis notification system helps maintain motivation, encourages social interaction, and supports continuous progress in the user’s learning journey.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Everything is a Discussion</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/6_other_sn_tools.html",
+    "href": "functional_doc/6_other_sn_tools.html",
+    "title": "6  Other Social Tools",
+    "section": "",
+    "text": "6.1 News Feed and Short Videos\nIn this section, we imagine the user experience when browsing a news feed or short formats like “reals” (inspired by Facebook, Twitter/X, Instagram, TikTok, or YouTube Shorts) within Eugenia.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Other Social Tools</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/6_other_sn_tools.html#news-feed-and-short-videos",
+    "href": "functional_doc/6_other_sn_tools.html#news-feed-and-short-videos",
+    "title": "6  Other Social Tools",
+    "section": "",
+    "text": "6.1.1 Personalized News Feed\nThe user accesses a homepage displaying, as a scrolling feed, the latest relevant activities from their knowledge network:\n\nNew knowledge acquired or reinforced by their contacts or similar profiles.\nSuggestions of public knowledge close to their interests, with the option to add it to their own base.\nSummaries of discussions, Q&A, or recent memorization challenges.\nCommunity updates: corrections, enrichments, or versioning of shared knowledge.\nSuggestions for new connections (users, wikis, sources) based on semantic similarity.\n\nEach feed card offers quick actions: “Add to my base”, “Review”, “Discuss”, “Suggest improvement”, “Share”.\n\n\n6.1.2 Short Formats / “Reals” Based on Knowledge\nInspired by short video formats, Eugenia offers an immersive mode where users scroll through “capsules” of knowledge:\n\nEach real presents an atomic knowledge item, a flash question, a challenge, or an anecdote, sometimes enhanced with visual or audio support.\nUsers can respond directly (quiz, true/false, MCQ), save the capsule, or skip to the next.\nCapsules are generated from the user’s base, personalized recommendations, or community trends.\nA reaction system (like, comment, share) encourages engagement and the viral spread of knowledge.\n\n\n\n6.1.3 Social and Gamified Experience\n\nUsers receive notifications for new challenges, progress by contacts, or suggestions tailored to their gaps.\nA system of badges, scores, or trophies rewards regularity, diversity of learning, and community contributions.\nInteractions focus on knowledge: sharing quizzes, co-creating notes, engaging in debates, etc.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Other Social Tools</span>"
+    ]
+  },
+  {
+    "objectID": "functional_doc/6_other_sn_tools.html#gamification-and-engagement",
+    "href": "functional_doc/6_other_sn_tools.html#gamification-and-engagement",
+    "title": "6  Other Social Tools",
+    "section": "6.2 Gamification and Engagement",
+    "text": "6.2 Gamification and Engagement\nTo encourage user engagement and make learning more motivating, Eugenia integrates gamification mechanisms inspired by video games and modern educational platforms. These playful elements aim to reward regularity, diversity of learning, and community contributions.\n\n6.2.1 Badges, Trophies, and Rankings\n\nBadges: Users unlock badges by reaching milestones, such as adding 10, 50, or 100 knowledge items, completing quiz streaks, or participating in community discussions.\nTrophies: Special trophies are awarded for notable achievements, like mastering an entire category, contributing to shared knowledge improvements, or helping other members.\nRankings: An optional, non-competitive leaderboard can highlight the most active, regular users or those who have contributed to collective knowledge validation. Thematic rankings (by category) are also possible.\n\n\n\n6.2.2 Visual Progression\nKnowledge mastery progression is visually represented to boost motivation:\n\nProgress charts: Each user has curves or histograms showing mastery score evolution over time, by category or overall.\nMastery gauges: For each knowledge item or category, a gauge indicates current mastery level (e.g., 0 to 100%), making it easy to spot strengths and areas for improvement.\nPersonal dashboards: A dashboard centralizes key indicators (number of knowledge items, review rate, badges earned, etc.) and offers suggestions for progress.\n\n\n\n6.2.3 Expected Effects\nThese gamification features aim to:\n\nEncourage regular learning and review.\nValue exploration of diverse domains.\nStimulate participation in community life (sharing, discussion, knowledge improvement).\nProvide positive, motivating feedback, while maintaining a non-competitive, supportive environment.\n\nAll mechanisms can be adjusted based on user feedback to ensure a balance between motivation, enjoyment, and educational effectiveness.",
+    "crumbs": [
+      "Functional Documentation",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Other Social Tools</span>"
+    ]
+  },
+  {
+    "objectID": "technical_doc/0_intro.html",
+    "href": "technical_doc/0_intro.html",
+    "title": "Documentation technique",
+    "section": "",
+    "text": "Dans cette section, nous reprenons les principaux éléments décrits dans la section fonctionnelle, tout en y incorporant les éléments nécessaires à la bonne conduite de l’implantation. Nous décrivons cette partie par ordre d’exécution lors de l’implantation : par exemple, aucune page ne peut être décrite, sans avoir initialiser la base de données.\nCette section servira de feuille de route pour l’implémentation qui débutera à partir de juillet 2025. Cette partie vise aussi à mettre en commun les savoirs des différents contributeurs.",
+    "crumbs": [
+      "Documentation technique"
+    ]
+  },
+  {
+    "objectID": "technical_doc/1_database.html",
+    "href": "technical_doc/1_database.html",
+    "title": "7  Database Schema",
+    "section": "",
+    "text": "“A boring Graphviz graph.”",
+    "crumbs": [
+      "Documentation technique",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Database Schema</span>"
+    ]
+  },
+  {
+    "objectID": "technical_doc/2_agent.html",
+    "href": "technical_doc/2_agent.html",
+    "title": "8  Language Model and Agentivity",
+    "section": "",
+    "text": "8.1 Reinforcement Learning\nWithin the Eugenia project, certain dynamics of human learning are modeled using tools inspired by reinforcement learning. Unlike the classic paradigm where the machine learns to act in an environment, here the human is guided in their learning choices—the algorithm acts as an adaptive guide.",
+    "crumbs": [
+      "Documentation technique",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Language Model and Agentivity</span>"
+    ]
+  },
+  {
+    "objectID": "technical_doc/2_agent.html#reinforcement-learning",
+    "href": "technical_doc/2_agent.html#reinforcement-learning",
+    "title": "8  Language Model and Agentivity",
+    "section": "",
+    "text": "There is a clear connection with the use of moving averages, commonly used in non-stationary or competitive environments to adapt reward estimates to changing contexts. In our case, the exponential moving average dynamically represents a user’s mastery of knowledge, integrating both recent progress and natural forgetting.\nLink with the chs heuristic.\nQuiz → multi-armed bandit problem.",
+    "crumbs": [
+      "Documentation technique",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Language Model and Agentivity</span>"
+    ]
+  },
+  {
+    "objectID": "technical_doc/2_agent.html#sec-sota-vector",
+    "href": "technical_doc/2_agent.html#sec-sota-vector",
+    "title": "8  Language Model and Agentivity",
+    "section": "8.2 Vectorization, Proximity Algorithms, and Databases",
+    "text": "8.2 Vectorization, Proximity Algorithms, and Databases\nFor example: SBERT, Doc2Vec, or large language models.\nVector databases (such as FAISS, Qdrant, Milvus, Pinecone, etc.) enable efficient indexing and searching of these vectors at scale.\n\n8.2.1 Vector Database Capacity\n\nLocal (e.g., FAISS, Qdrant): up to \\(10^8\\) vectors.\nCloud / Distributed (Pinecone, Milvus, Weaviate): \\(10^9\\) to \\(10^{10+}\\) vectors possible.\nCapacity depends on: vector dimension, indexing, compression, and available RAM/disk.\n\n\n\n8.2.2 Types of Indexes\n\n\n\n\n\n\n\n\n\nIndex\nAccuracy\nRAM Usage\nNotes\n\n\n\n\nFlat (brute force)\n★★★★★\nHigh\nVery precise but not scalable.\n\n\nIVF\n★★★★☆\nMedium\nGroups vectors into clusters.\n\n\nHNSW\n★★★★★\nMedium to High\nEfficient navigable graph. Used by Qdrant, Weaviate.\n\n\nPQ / IVF+PQ\n★★☆☆☆ to ★★★☆☆\nLow\nVery efficient compression, scalable.\n\n\n\n\n\n8.2.3 Example: 500M Vectors of Dimension 768\n\nRaw size (float32): \\(500 \\times 10^6 \\times 768 \\times 4 = 1.5\\) TB.\nHNSW index: +0.5 to 1 TB extra.\nIVF+PQ index: compression ×16, total cost ≈ 100 GB.\n\n\n\n8.2.4 PostgreSQL + pgvector\n\npgvector extension: allows storing and querying vectors.\nSupported index: HNSW (from version 0.5).\nAvailable distances: L2, dot product, cosine.\nNo compression or quantization like PQ.\nSuitable for moderate-sized databases (&lt;10M vectors).\n\n\n\n8.2.5 Memory Usage for 10M Vectors of Dimension 768\n\nRaw vector size: ≈ 30.7 GB.\nPostgreSQL overhead (row, padding, ID): ≈ 0.6 GB.\nHNSW index: ≈ 1.5 GB.\nTotal with index: ≈ 33–35 GB on disk.\n\n\n\n8.2.6 RAM Usage by Use Case\n\n\n\n\n\n\n\nUse Case\nTypical RAM Consumption\n\n\n\n\nPassive storage\n&lt; 1 GB\n\n\nQueries without index\n1–5 GB (progressive loading in shared_buffers)\n\n\nFrequent queries with HNSW\n2–8 GB (index + vectors cached)\n\n\nFrequent updates\n2–10 GB (HNSW index building)\n\n\nBulk exports\nDepends on client (Python RAM, etc.)\n\n\n\n\n\n8.2.7 Useful PostgreSQL Parameters\n\nshared_buffers: PostgreSQL cache.\nwork_mem: memory per operation (sort, joins, etc.).\nmaintenance_work_mem: memory for indexing.\neffective_cache_size: disk cache estimate.\n\n\n\n8.2.8 Complexity of Vector Indexes\nThe HNSW index allows search in \\(\\mathcal{O}(\\log N)\\), where \\(N\\) is the total number of vectors. This is due to its hierarchical graph structure and greedy searches at each level. This complexity is generally stable and effective up to tens of millions of vectors.\nAdding a vector to an HNSW index is done in \\(\\mathcal{O}(M \\log N)\\), with \\(M\\) being the number of neighbors connected to the new vector. This involves a hierarchical descent and updating connections at each level.\n\n\n\n\n\n\n\n\n\nIndex\nSearch Complexity\nInsertion Complexity\nNotes\n\n\n\n\nFlat (brute force)\n\\(\\mathcal{O}(N)\\)\n\\(\\mathcal{O}(1)\\)\nPrecise but slow.\n\n\nIVF\n\\(\\mathcal{O}(\\sqrt{N})\\) to \\(\\mathcal{O}(N^{2/3})\\)\nCostly (requires retraining)\nNot suited for dynamic addition.\n\n\nHNSW\n\\(\\mathcal{O}(\\log N)\\)\n\\(\\mathcal{O}(M \\log N)\\)\nVery fast and dynamic. \\(M\\) = number of connected neighbors.",
+    "crumbs": [
+      "Documentation technique",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Language Model and Agentivity</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/1_citeugenia.html",
+    "href": "appendix/1_citeugenia.html",
+    "title": "13  Cit’eugenia : extension d’Eugenia avec la bibliothèque de la CiuP",
+    "section": "",
+    "text": "13.1 Introduction\nAprès cette introduction à Eugenia et avant de rentrer dans les détails plus fonctionnels et techniques du projet, nous proposons, dans cette section, d’argumenter sur la pertinence de créer le projet Cit'Eugenia.",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Cit'eugenia : extension d'Eugenia avec la bibliothèque de la CiuP</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/1_citeugenia.html#introduction",
+    "href": "appendix/1_citeugenia.html#introduction",
+    "title": "13  Cit’eugenia : extension d’Eugenia avec la bibliothèque de la CiuP",
+    "section": "",
+    "text": "13.1.1 Un projet en lien avec la philosophie de la CiuP\nLe format de cette section respecte le formulaire sous forme de questions/réponses pour soumettre un projet FIR (Fonds d’Initiatives Résidentes).\n\n\n13.1.2 Discussion à propos de bibliothèque augmentée\nLe 26 juin 2024, une discussion, réunissant responsables et résidents de la CiuP, a pris place à propos d’innovations pouvant mettre en valeur la bibliothèque centrale de la CiuP. Cette discussion se focalisait notamment sur une réalité où les étudiants, pour accéder à l’information, ont beaucoup plus recours à des moteurs de recherche qu’aux livres ou la documentation de la bibliothèque. Cette fracture est notamment liée au fait que les données sont indexées très efficacement par ces moteurs de recherche, accessible par une requête minimaliste, plutôt qu’à la lecture d’un livre dont l’obtention de l’information n’est pas une certitude. Cette fracture est amplifiée avec l’avènement d’intelligence artificielle générative (tel que ChatGPT). En élément de possible réponse à cette problématique, le projet Cit'Eugenia se chargera de proposer une possible solution où une entité, comme la bibliothèque, pourrait être considérée comme un utilisateur virtuel de l’espace social d’Eugenia et, en tant qu’utilisateur, serait associé à sa large quantité de connaissances (sa documentation et toutes les méta-données associées). Ainsi, en tant qu’utilisateur virtuel, celui-ci pourrait être consultable sous forme de discussion où la bibliothèque serait interprétée par Eugenia. De plus amples explications sur ces utilisateurs virtuels sont proposées dans la section Section 3.5.\n\n\n13.1.3 Des idées en lien avec la communauté Do Well\nEn lien avec un groupe existant au sein de la CiuP, Do Well, nous pouvons imaginer une collaboration entre les enseignements prodigués par ses membres (sur l’état de l’art des applications existantes dans les domaines, par exemple, de la mémorisation, de l’apprentissage d’une langue ou de la prise de note) et une prise en compte applicative au sein du groupe Cit'Eugenia.",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Cit'eugenia : extension d'Eugenia avec la bibliothèque de la CiuP</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/1_citeugenia.html#sec:description_fir",
+    "href": "appendix/1_citeugenia.html#sec:description_fir",
+    "title": "13  Cit’eugenia : extension d’Eugenia avec la bibliothèque de la CiuP",
+    "section": "13.2 Dossier pour le projet Cit'Eugenia : mise en relation FIR, CiuP et Eugenia",
+    "text": "13.2 Dossier pour le projet Cit'Eugenia : mise en relation FIR, CiuP et Eugenia\n\n13.2.1 Questions/réponses\nDate de réalisation envisagée\nL’activité du groupe Cit'Eugenia débutera dès le début du mois d’avril.\nLieu de réalisation\nCit'Eugenia prendra place à la CiuP.\nMontant demandé\nPour couvrir des frais informatiques et d’appels à des services d’intelligence artificielle (par exemple OpenAI ou MistralAI) pour les utilisateurs/résidents de la CiuP et de la bibliothèque centrale, le montant souhaité serait de 1500 euros. Il est difficile d’estimer, a priori, le montant de ces requêtes ; nous ferons en sorte d’être le plus modéré possible et d’implémenter des fonctions permettant une réelle mise en production.\nNombre de personnes impliquées aujourd’hui dans l’organisation du projet\nL’ensemble des auteurs de ce document, soient neuf personnes.\nNombre de résidents porteurs du projet\nParmi ces neuf membres, six sont actuellement résidents à la CiuP.\nNombre de maisons impliquées\nCes six résidents de la CiuP résident dans cinq maisons différentes.\nDescriptif (Qu’allez-vous réaliser? Quelles seraient les activités, des éléments de programme de votre projet?)\nAvant de présenter le projet et la communauté que représenterait Cit'Eugenia, nous proposons une description de ce qu’Eugenia est dans son idée initiale.\nEugenia est une plateforme éducative et sociale mêlant les connaissances, l’apprentissage et l’intelligence artificielle. Le projet peut se définir en deux dimensions : une dimension personnelle où l’utilisateur constitue sa base de connaissances et les renforce au sein de sa mémoire ; une dimension sociale où l’utilisateur peut se rapprocher d’autres utilisateurs en lien avec ses connaissances.\nDans la dimension personnelle, l’utilisateur constitue sa base de connaissances. Une base de connaissances est une base de données composées de connaissances où chacune d’entre elles a été extraite depuis une source. Les sources de l’utilisateur sont diverses : il peut extraire des connaissances depuis un article, un livre, une page internet, …, et sous différents formats : texte brut, document pdf, image, audio, ou vidéo. Dans le but de réduire la tâche redondante d’extraire les connaissances depuis une source, Eugenia – l’assistant artificiel de l’utilisateur basé sur différents algorithmes d’intelligence artificielle, propose automatiquement les connaissances pertinentes extraites depuis la source proposée par l’utilisateur.\nToujours dans cette dimension personnelle, l’utilisateur, après avoir soumis les connaissances qu’il souhaite pérenniser dans sa base de connaissances, souhaite aussi renforcer ces connaissances au sein de sa mémoire. Dans cette nouvelle action, Eugenia est capable d’interroger méthodiquement les connaissances que l’utilisateur ne maîtrise pas encore entièrement. Dans ce schéma, une connaissance que l’utilisateur semble mieux maîtriser ne sera pas aussi souvent renforcée qu’une connaissance moins bien maîtrisée.\nDans la dimension communautaire, Eugenia est capable de mettre en correspondance les utilisateurs par proximité de leurs connaissances. Ainsi, un utilisateur de cet outil est capable de créer un lien avec d’autres utilisateurs ayant une intersection de connaissances avec lui, permettant ainsi d’étendre sa base de connaissances avec celles des autres utilisateurs.\nCit'Eugenia a pour ambition de rassembler une communauté active de contributeurs et utilisateurs de cet outil à l’échelle de la Cité Universitaire Internationale de Paris et des différentes maisons, domaines de connaissances et cultures. Ce groupe permettra d’agrémenter cette idée initiale, aider à l’implémentation de nouvelles idées innovantes et faire fructifier cet outil en essayant de trouver son utilité à travers les différentes expertises et nécessités académiques de ses membres. Ce groupe sera animé par différentes sessions (entre hebdomadaires et mensuelles) d’échanges, de tutoriel d’utilisation de l’outil et de propositions d’améliorations de celui-ci.\nCit'Eugenia se focalisera particulièrement sur un sujet ayant invité à une discussion le 26 juin 2024. Cette discussion, réunissant résidents et personnels de la CiuP, a pris place à propos d’innovations pouvant mettre en valeur la bibliothèque centrale de la CiuP. Cette discussion se focalisait notamment sur une réalité où les étudiants, pour accéder à l’information, ont beaucoup plus recours aux moteurs de recherche qu’aux livres ou la documentation d’une bibliothèque. Cette fracture est notamment liée au fait que les données sont indexées plus efficacement par ces moteurs de recherche, accessible par une requête minimaliste, plutôt qu’à la lecture d’un livre dont l’obtention de l’information n’est pas une certitude. Cette fracture est amplifiée avec l’avènement de l’intelligence artificielle générative (tel que ChatGPT). En élément de possible réponse à cette problématique, le groupe Cit'Eugenia pourra proposer une solution où une entité, comme la bibliothèque, pourrait être considérée comme un utilisateur virtuel de l’espace social d’Eugenia et, en tant qu’utilisateur, serait associé à sa large quantité de connaissances (sa collection d’ouvrages et les méta-données associées). Ainsi, en tant qu’utilisateur virtuel, celui-ci pourrait être consultable sous forme de discussion où la bibliothèque serait interprétée par Eugenia. Au même titre que la bibliothèque centrale, nous pouvons aussi mentionner les autres bibliothèques de la CiuP.\nEnfin, et en lien avec un groupe existant, Do Well, il est possible d’imaginer une collaboration entre les enseignements prodigués par ses membres (sur l’état de l’art des applications existantes dans les domaines, par exemple, de la mémorisation, de l’apprentissage d’une langue ou de la prise de note) et une prise en compte applicative au sein du groupe Cit'Eugenia.\nObjectif (Pourquoi voulez-vous réaliser ce projet? A quelle valeur renvoie-t-il? Par exemple : proposer un nouveau service, proposer de nouvelles occasions de rencontres inter maison, faire découvrir un mode d’expression ou un art méconnu…)\nDu point de vue de l’outil, l’objectif serait de rassembler une communauté de résidents, naturellement intéressés par le domaine des connaissances, dont le souhait serait de construire et renforcer leur propre base de connaissances, adaptée, parmi d’autres domaines, à leurs besoins académiques. Par le biais de la mise en relation des bases de connaissances proches (la partie réseau social), les résidents pourraient ainsi correspondre avec leurs pairs académiques ainsi qu’étendre leurs connaissances.\nDans l’idée de pair académique, la bibliothèque centrale, associé à la partie réseau social en tant qu’utilisateur virtuel, serait considérée comme l’un de ces pairs et permettrait de créer un pont plus clair entre les utilisateurs/résidents de la CiuP et les connaissances contenus dans les différents ouvrages physiques et immatériels de ce lieu : par le procédé de mise en correspondance des connaissances proches (entre utilisateur et bibliothèque) ainsi que par le procédé de discussion libre avec cette entité virtuelle.\nDu point de vue de Cit'Eugenia, cette communauté pourrait regrouper ces mêmes personnes soucieuses d’apporter leurs expériences personnelles de l’outil pour, ainsi, apporter de nouvelles idées pouvant le rendre plus générique et adapté à un large public.\nAinsi, ces points de vue s’inscrivent dans les valeurs de la CiuP – l’échange entre résidents, le partage des savoirs et l’enrichissement mutuel – tout en expérimentant une manière innovante de se rapprocher et créer un plus fort lien avec la bibliothèque centrale.\nPublic Visé\nLe projet vise notamment (et non seulement) une population académique et inclus, ainsi, l’ensemble des résidents de la CiuP : étudiant·e·s, doctorant·e·s et chercheurs·euses de différentes disciplines, et plus largement toute personne sensible au monde des connaissances. %L’objectif du groupe Cit'Eugenia est de créer une communauté diversifiée où chaque membre peut contribuer selon son expertise et ses besoins académiques.\nImpact sur le campus (C’est le critère principal de la commission d’attribution des subventions! En quoi votre projet peut avoir des retombées positives sur les résidents? sur la Cité en général? ou de manière plus large? (la ville…))\nLe projet Cit'Eugenia pourrait avoir différents impacts sur la CiuP. L’un d’entre eux, en lien avec le souhait d’améliorer l’apprentissage et le partage des connaissances, faciliterait la gestion et la pérennisation des apprentissages académiques des résidents, tout en proposant de nouvelles connexions entre eux par le biais de leurs domaines de connaissances. Cet outil pourrait, aussi, fortement valoriser les documents et connaissances au sein de la bibliothèque centrale (ainsi que les autres bibliothèques de la CiuP).\nDe manière plus large, si ce concept réussit à prendre forme à l’échelle de l’écosystème de la CiuP, celui-ci pourrait s’externaliser et s’étendre à toute communauté souhaitant acquérir et échanger dans le monde des connaissances. Cet élargissement des horizons pourraient aussi s’appliquer aux bibliothèques extérieures.\nMoyens mis en œuvre (Comment pensez-vous pouvoir mettre en place ce projet en dehors de l’attribution de la subvention de la Cité internationale? Quelles sont les démarches que vous avez déjà entreprises? Moyens humains : pourquoi pensez-vous être qualifié(e) pour mener ce projet (vos études, expériences précédentes…), moyens matériels : avez-vous engagé des démarches? (demandes de salles…), )\nEn dehors de la subvention que la CiuP pourrait proposer pour subvenir aux besoins informatiques et du prêt de salles pour exposer, le projet Cit'Eugenia possède différents moyens de se concrétiser. Les principaux moyens dont a besoin ce groupe sont les idées et les capacités d’implémentation de ces idées. Au sein de ce groupe déjà constitué et extensible lors des futures communications, les idées sont déjà nombreuses. Nous sommes une équipe ayant les moyens et les connaissances académiques et professionnelles pour implémenter des outils informatiques, accompagnée par des connaissances sur l’état de l’art de ce que nous propose actuellement l’intelligence artificielle et le domaine de l’éducation. La diversité des notions que possède l’équipe actuelle permet aussi, et notamment, de prévoir des cas d’usages élargis de l’outil.\nMoyens de communication envisagés (Comment pensez-vous communiquer sur votre projet? Supports web? (site, page Facebook…), supports papier (flyers, affiches), permanence? )\nUn premier moyen de communication, qui semble central entre les résidents de la CiuP, serait les différents canaux de conversations liés à l’application WhatsApp. Ceux-ci pourront servir, dans un premier temps, à faire connaître la communauté Cit'Eugenia ainsi qu’un groupe (WhatsApp) qui lui sera dédié. Les rencontres régulières (entre hebdomadaires et mensuels) seraient aussi un bon moyen de communication, permettant démonstrations, tutoriels et partages d’idées. Nous pouvons aussi imaginer la distribution de flyers avec des QR-codes uniques, donnant un accès privilégier à l’application et créant un lien direct entre l’utilisateur et la bibliothèque centrale. D’autres activités pourraient être intéressantes à imaginer au sein même de la bibliothèque.\nPartenariats financiers ou non financiers (Quels pourraient être vos partenaires? Qui pourrait le financer (partenaires financiers) et qui pourrait y être associé (partenaires non financiers), quelles démarches avez-vous entamées? Un projet multi partenarial sera toujours plus apprécié!)\nActuellement, nous pouvons compter sur un partenaire non-financier : Anthony Pruvost, président de Digistart et Woopets – le site communautaire pour animaux de compagnie le plus consulté en France. La large expertise de cet entrepreneur dans le monde de l’internet nous sera accessible tout au long du développement du projet.\nModalité d’évaluation (Une fois que votre projet aura eu lieu, vous pouvez envisager des indicateurs chiffrés comme nombre de participants, nombre de lieux, d’articles de presse ou non chiffrés)\nL’évaluation se fera de manière continue grâce aux métriques intégrées dans la plateforme, permettant ainsi d’ajuster et d’améliorer l’outil selon les besoins : le nombre d’utilisateurs, le nombre de requêtes et de connaissances ajoutées (notamment en lien avec la bibliothèque centrale) et l’évolution des scores de maîtrise des connaissances.\nAu sein de la bibliothèque, nous pourrions aussi essayer d’observer une augmentation de la fréquentation et, plus précisément, de la consultation des ouvrages la composant (physiquement ou en ligne).\nEnfin, nous pourrons aussi extraire des données depuis le groupe composant Cit'Eugenia : les retours d’expériences, les idées proposées et les accomplissements mettant en lien l’outil et la bibliothèque.\n\n\n13.2.2 Budget prévisionnel",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Cit'eugenia : extension d'Eugenia avec la bibliothèque de la CiuP</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/2_rl_study.html",
+    "href": "appendix/2_rl_study.html",
+    "title": "14  Draft Study on the Mastery Score Decay Function",
+    "section": "",
+    "text": "Example 14.1 (Different Decay Factors) Applying the previous decay operator (Section 3.3), we propose to visualize (Figure 14.2) the decrease of a mastery score, initialized at \\(1\\), using different values of \\(\\beta\\) over \\(30\\) iterations.\n\nCode\n# Import libraries\nimport matplotlib.pyplot as plt\n\n# 31 iterations\niterations = 31\ninitial_value = 1.0\nbetas = [0.950, 0.9750, 0.98750, 0.993750, 0.9968750, 0.9984375]\n\n# Compute values for each beta\nvalues = {beta: [initial_value] for beta in betas}\nfor beta in betas:\n    for t in range(1, iterations):\n        new_value = values[beta][-1] * beta\n        values[beta].append(new_value)\n\n# Plot the graph\nplt.figure(figsize=(7, 4))\n\nfor beta in betas:\n    plt.step(range(iterations), values[beta], where='post', label=f'β = {beta}')\n\nplt.xlabel(\"Iteration\")\nplt.ylabel(\"Average value\")\nplt.xticks(ticks=range(iterations))\nplt.grid(True, linestyle='--', alpha=0.5)\n\n# Threshold line at 0.5\nplt.axhline(y=0.5, color='red', linestyle='--', linewidth=1)\nplt.text(x=1, y=0.51, s=\"Threshold 0.5\", color='red', fontsize=9)\n\n# Reverse legend order for clarity\nhandles, labels = plt.gca().get_legend_handles_labels()\nplt.legend(handles[::-1], labels[::-1])\n\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 14.1: Decrease of a mastery score using different values of \\(\\beta\\)\n\n\n\nTo better understand this decrease, we also provide the following table to show after which iteration, depending on \\(\\beta\\), the average drops below the \\(50\\%\\) threshold.\n\n\n\n\\(\\beta\\)\nIteration after the 50% threshold\n\n\n\n\n0.95\n14\n\n\n0.975\n28\n\n\n0.9875\n56\n\n\n0.99375\n111\n\n\n0.996875\n222\n\n\n0.9984375\n444\n\n\n\nFor example, with \\(\\beta = 0.95\\) and each iteration representing a day, the mastery average drops below \\(50\\%\\) in 14 days. For \\(\\beta = 0.975\\), it takes 28 days.\n\nEssentially, with each iteration of \\(\\beta\\), such that \\(\\beta \\gets \\tfrac{\\beta + 1}{2}\\), it seems it takes twice as long to reach the \\(50\\%\\) threshold (regardless of the threshold).\nThis observation aligns with the theory that reviews (of the same concept) should be spaced about \\(2.5\\) times further apart each time the user answers correctly. For example, if a user was last quizzed on a concept 2 days ago and answers correctly again, the next quiz should be scheduled in 5 days.\n\n\n\n\n\n\nWarning\n\n\n\nWhat is this famous theory/reference? Lilith (and Jonathan) mentioned it during one of the Do Well presentations.\n\n\nThus, combining this observation on the evolution of \\(\\beta\\) with the above reference, we would be interested in evolving \\(\\beta\\) with the same trend.\nOur previous remarks show that each value in the sequence \\(\\beta \\gets \\tfrac{\\beta + 1}{2}\\) causes the user’s average to decrease twice as slowly; which is close to the proposed theoretical value. What we want now is to find a simple mathematical law that, based on the number of days elapsed, gives the value of \\(\\beta\\) such that at each \\(2^k\\) step, it gives the next value of \\(\\beta \\gets \\tfrac{\\beta + 1}{2}\\).\n\nLet \\(\\beta_j\\) be the desired sequence of values as a function of iterations (in days) \\(j\\), following the sequence \\(s_i\\) such that:\n\\[\n    \\begin{cases}\n    s_1 = 0.95 \\\\\n    s_{n+1} = \\dfrac{s_n + 1}{2} \\quad \\text{for all } n \\in \\mathbb{N}\n    \\end{cases}\n\\]\n\n\n\nTable 14.1: Comparison of the desired \\(\\beta\\) value with the corresponding \\(s\\) sequence value\n\n\n\n\n\n\n\n\n\n\n\nIteration in days \\(j\\)\nDesired \\(\\beta_j\\)\nSequence index \\(i\\)\n\\(s_i\\)\n\n\n\n\n1\n0.95\n1\n0.95\n\n\n2\n0.975\n2\n0.975\n\n\n4\n0.9875\n3\n0.9875\n\n\n8\n0.99375\n4\n0.99375\n\n\n16\n0.996875\n5\n0.996875\n\n\n32\n0.9984375\n6\n0.9984375\n\n\n\n\n\n\nTo build the correspondence with the \\(s\\) sequence value (Table 14.1), we propose the function \\(f(j)\\) following the same progression as the desired \\(\\beta_j\\):\n\\[\n    f(j) = 1 - \\dfrac{0.05}{j}\n\\]\n\nCode\n# Re-import libraries after environment reset\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Define the function\ndef f(j):\n    return 1 - 0.05 / (j)\n\n# Domain for j from 1 to 35\nx = np.linspace(1, 35, 500)\ny = f(x)\n\n# Discrete values for j = 2^k\nk_vals = np.arange(0, 7)  # so that 2^k &lt;= 64, j &lt;= 35\nj_discrete = 2 ** k_vals\nbeta_vals = f(j_discrete)\n\n# Plot\nplt.figure(figsize=(7, 4))\nplt.plot(x, y, label=r\"$f(j) = 1 - \\dfrac{0.05}{j}$\", color='blue')\nplt.scatter(j_discrete, beta_vals, color='red', zorder=5, label=r\"$\\beta_k = f(2^k)$\")\nfor j, beta in zip(j_discrete, beta_vals):\n    plt.annotate(f\"{beta:.4f}\", (j, beta), textcoords=\"offset points\", xytext=(0,10), ha='center', fontsize=9)\n\n# Customization\nplt.xlabel(\"j\")\nplt.ylabel(\"f(j)\")\nplt.grid(True, linestyle='--', alpha=0.5)\nplt.legend()\nplt.ylim(0.94, 1.005)\nplt.xlim(.5, 35)\n\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 14.2: Visualization of the correspondence between \\(\\beta\\) and \\(f\\)",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Draft Study on the Mastery Score Decay Function</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/3_old_website.html",
+    "href": "appendix/3_old_website.html",
+    "title": "15  Proof of Concept with a Web Version",
+    "section": "",
+    "text": "15.1 Definitions",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Proof of Concept with a Web Version</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/3_old_website.html#definitions",
+    "href": "appendix/3_old_website.html#definitions",
+    "title": "15  Proof of Concept with a Web Version",
+    "section": "",
+    "text": "Front-end: The visible part of an application, i.e., the user interface (UI) and all elements with which the user interacts directly (web pages, buttons, forms, etc.). It is typically developed using technologies like HTML, CSS, and JavaScript (or frameworks such as React, Vue, Angular).\nBack-end: The invisible part of the application, responsible for business logic, data processing, user management, and communication with the database or other services. It is usually developed with languages like Python, Java, Node.js, PHP, etc.\nWeb application: Software accessible via a web browser, requiring no local installation. It operates using a client-server architecture (front-end and back-end) and can be used on various devices (computers, tablets, smartphones).\nMobile application: Software specifically designed to be installed and used on a mobile device (smartphone or tablet), via mobile operating systems (Android, iOS). It can be native (developed for a specific platform) or hybrid (multi-platform).",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Proof of Concept with a Web Version</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/3_old_website.html#web-technologies",
+    "href": "appendix/3_old_website.html#web-technologies",
+    "title": "15  Proof of Concept with a Web Version",
+    "section": "15.2 Web Technologies",
+    "text": "15.2 Web Technologies\nFor the description of the technologies used, we are inspired by this starter template1. It provides direct access to a basic implementation of Next.js, its user authentication system, the Drizzle ORM (Object-Relational Mapping) for simplified connection to a PostgreSQL database, and Tailwind CSS for front-end styling:\n\nMain framework: Next.js (React) for full-stack web development (server-side and client-side rendering).\nAuthentication: NextAuth.js for managing authentication (login via email/password).\nORM: Drizzle ORM for abstraction and manipulation of the relational database.\nDatabase: PostgreSQL (hosted on Neon) for data persistence.\nCSS: Tailwind CSS for styling and designing responsive interfaces.\n\nThis starter kit enables rapid integration of these technologies to accelerate the development of secure and modern web applications.",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Proof of Concept with a Web Version</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/3_old_website.html#export-to-mobile-applications",
+    "href": "appendix/3_old_website.html#export-to-mobile-applications",
+    "title": "15  Proof of Concept with a Web Version",
+    "section": "15.3 Export to Mobile Applications",
+    "text": "15.3 Export to Mobile Applications\nTo make the application accessible on mobile, several approaches are considered:\n\nResponsive Web App: The web interface is designed to adapt to mobile screens using Tailwind CSS.\nHybrid applications: Use frameworks like Tauri or ElectronJS to package the web application as a desktop or mobile app.\nNative applications: Develop native mobile apps (iOS/Android) using React Native or CapacitorJS if specific features are required.\n\n\n15.3.1 Hybrid Applications: Tauri and ElectronJS\nTo quickly convert our web application into mobile (or desktop) apps, we will primarily consider two hybrid solutions: Tauri2 and ElectronJS. These frameworks allow packaging a web application (HTML, CSS, JavaScript/TypeScript) into a native container, providing an experience close to a native app on mobile (iOS, Android) or desktop (Windows, macOS, Linux).\n\nElectronJS: A mature and widely used solution (Slack, VSCode, Discord), Electron embeds Chromium and Node.js to run the web application in a native environment. It facilitates access to system APIs but can be resource-intensive.\nTauri: More recent, Tauri uses the system’s native web engine (WebView) and a Rust backend, enabling lighter and more secure applications. It supports multi-platform packaging and aims for a reduced memory footprint.\n\nBoth solutions allow reusing the existing web codebase to quickly generate mobile or desktop applications, while offering the possibility to access native features if needed.",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Proof of Concept with a Web Version</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/3_old_website.html#footnotes",
+    "href": "appendix/3_old_website.html#footnotes",
+    "title": "15  Proof of Concept with a Web Version",
+    "section": "",
+    "text": "https://vercel.com/templates/authentication/drizzle-postgres-auth-starter↩︎\nhttps://v2.tauri.app/start/↩︎",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Proof of Concept with a Web Version</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/5_team_presentation.html",
+    "href": "appendix/5_team_presentation.html",
+    "title": "16  Présentation de l’équipe",
+    "section": "",
+    "text": "Rashmi Rangarajan est chercheuse postdoctorale à la Haute École Pédagogique de Lausanne (Suisse), spécialisée en éducation inclusive, transitions scolaires et méthodes de recherche participatives et créatives. Elle possède une solide expérience internationale (Suisse, Inde, Australie, France) dans la recherche-action, l’accompagnement des enfants à besoins éducatifs particuliers, la santé mentale à l’école et la promotion de l’équité éducative. Son parcours croise psychologie, droits humains et pédagogie, avec de nombreuses publications et interventions dans des contextes académiques et associatifs.\nPage et CV : https://rashmi-rangarajan.com\nHugues Wattez est chercheur postdoctoral en informatique et intelligence artificielle, spécialisé en programmation par contraintes, optimisation, apprentissage par renforcement et développement de logiciels open-source. Il a mené des recherches au sein de laboratoires reconnus (LIX, CRIL, LGI2A) et collaboré avec l’industrie sur des moteurs de recommandation. Il possède une expertise avancée en IA, algorithmique, cybersécurité, réseaux et pédagogie universitaire, avec de nombreuses publications scientifiques et contributions logicielles.\nPage et CV : https://hwattez.github.io\nÀ eux deux, Rashmi et Hugues couvrent l’ensemble des défis techniques, scientifiques, éthiques et éducatifs du projet Eugenia, de la conception pédagogique à l’architecture logicielle avancée. Leur complémentarité permet d’aborder aussi bien les enjeux humains et inclusifs que les aspects technologiques et innovants du projet. Une équipe de contributeurs bénévoles (philosophie, développement, cybersécurité, économie, etc.) vient renforcer cette expertise multidisciplinaire.",
+    "crumbs": [
+      "Appendix",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Présentation de l'équipe</span>"
+    ]
+  }
+]
