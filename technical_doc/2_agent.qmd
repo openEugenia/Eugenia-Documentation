@@ -1,0 +1,80 @@
+# Language Model and Agentivity
+
+Within the {{< var eugenia >}} project, certain dynamics of human learning are modeled using tools inspired by reinforcement learning. Unlike the classic paradigm where the machine learns to act in an environment, here the human is guided in their learning choices—the algorithm acts as an adaptive guide.
+
+## Reinforcement Learning
+
+- There is a clear connection with the use of *moving averages*, commonly used in non-stationary or competitive environments to adapt reward estimates to changing contexts. In our case, the exponential moving average dynamically represents a user's mastery of knowledge, integrating both recent progress and natural forgetting.
+- Link with the chs heuristic.
+- Quiz → multi-armed bandit problem.
+
+## Vectorization, Proximity Algorithms, and Databases {#sec-sota-vector}
+
+For example: SBERT, Doc2Vec, or large language models.
+
+Vector databases (such as FAISS, Qdrant, Milvus, Pinecone, etc.) enable efficient indexing and searching of these vectors at scale.
+
+### Vector Database Capacity
+
+- **Local** (e.g., FAISS, Qdrant): up to $10^8$ vectors.
+- **Cloud / Distributed** (Pinecone, Milvus, Weaviate): $10^9$ to $10^{10+}$ vectors possible.
+- Capacity depends on: vector dimension, indexing, compression, and available RAM/disk.
+
+### Types of Indexes
+
+| Index         | Accuracy | RAM Usage | Notes                                      |
+|---------------|----------|-----------|---------------------------------------------|
+| Flat (brute force) | ★★★★★   | High      | Very precise but not scalable.              |
+| IVF           | ★★★★☆   | Medium    | Groups vectors into clusters.               |
+| HNSW          | ★★★★★   | Medium to High | Efficient navigable graph. Used by Qdrant, Weaviate. |
+| PQ / IVF+PQ   | ★★☆☆☆ to ★★★☆☆ | Low | Very efficient compression, scalable.       |
+
+### Example: 500M Vectors of Dimension 768
+
+- Raw size (float32): $500 \times 10^6 \times 768 \times 4 = 1.5$ TB.
+- HNSW index: +0.5 to 1 TB extra.
+- IVF+PQ index: compression ×16, total cost ≈ 100 GB.
+
+### PostgreSQL + pgvector
+
+- **pgvector extension**: allows storing and querying vectors.
+- Supported index: HNSW (from version 0.5).
+- Available distances: L2, dot product, cosine.
+- No compression or quantization like PQ.
+- Suitable for moderate-sized databases (<10M vectors).
+
+### Memory Usage for 10M Vectors of Dimension 768
+
+- Raw vector size: ≈ 30.7 GB.
+- PostgreSQL overhead (row, padding, ID): ≈ 0.6 GB.
+- HNSW index: ≈ 1.5 GB.
+- **Total with index**: ≈ 33–35 GB on disk.
+
+### RAM Usage by Use Case
+
+| Use Case                  | Typical RAM Consumption         |
+|---------------------------|---------------------------------|
+| Passive storage           | < 1 GB                          |
+| Queries without index     | 1–5 GB (progressive loading in `shared_buffers`) |
+| Frequent queries with HNSW| 2–8 GB (index + vectors cached) |
+| Frequent updates          | 2–10 GB (HNSW index building)   |
+| Bulk exports              | Depends on client (Python RAM, etc.) |
+
+### Useful PostgreSQL Parameters
+
+- `shared_buffers`: PostgreSQL cache.
+- `work_mem`: memory per operation (sort, joins, etc.).
+- `maintenance_work_mem`: memory for indexing.
+- `effective_cache_size`: disk cache estimate.
+
+### Complexity of Vector Indexes
+
+The HNSW index allows search in $\mathcal{O}(\log N)$, where $N$ is the total number of vectors. This is due to its hierarchical graph structure and greedy searches at each level. This complexity is generally stable and effective up to tens of millions of vectors.
+
+Adding a vector to an HNSW index is done in $\mathcal{O}(M \log N)$, with $M$ being the number of neighbors connected to the new vector. This involves a hierarchical descent and updating connections at each level.
+
+| Index         | Search Complexity | Insertion Complexity | Notes                        |
+|---------------|------------------|---------------------|------------------------------|
+| Flat (brute force) | $\mathcal{O}(N)$ | $\mathcal{O}(1)$        | Precise but slow.            |
+| IVF           | $\mathcal{O}(\sqrt{N})$ to $\mathcal{O}(N^{2/3})$ | Costly (requires retraining) | Not suited for dynamic addition. |
+| HNSW          | $\mathcal{O}(\log N)$ | $\mathcal{O}(M \log N)$ | Very fast and dynamic. $M$ = number of connected neighbors. |

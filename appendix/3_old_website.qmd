@@ -1,0 +1,41 @@
+# Proof of Concept with a Web Version
+
+## Definitions
+
+- **Front-end**: The visible part of an application, i.e., the user interface (UI) and all elements with which the user interacts directly (web pages, buttons, forms, etc.). It is typically developed using technologies like HTML, CSS, and JavaScript (or frameworks such as React, Vue, Angular).
+- **Back-end**: The invisible part of the application, responsible for business logic, data processing, user management, and communication with the database or other services. It is usually developed with languages like Python, Java, Node.js, PHP, etc.
+- **Web application**: Software accessible via a web browser, requiring no local installation. It operates using a client-server architecture (front-end and back-end) and can be used on various devices (computers, tablets, smartphones).
+- **Mobile application**: Software specifically designed to be installed and used on a mobile device (smartphone or tablet), via mobile operating systems (Android, iOS). It can be native (developed for a specific platform) or hybrid (multi-platform).
+
+## Web Technologies
+
+For the description of the technologies used, we are inspired by this starter template[^1]. It provides direct access to a basic implementation of Next.js, its user authentication system, the Drizzle ORM (*Object-Relational Mapping*) for simplified connection to a PostgreSQL database, and Tailwind CSS for front-end styling:
+
+- **Main framework**: **Next.js** (React) for full-stack web development (server-side and client-side rendering).
+- **Authentication**: **NextAuth.js** for managing authentication (login via email/password).
+- **ORM**: **Drizzle ORM** for abstraction and manipulation of the relational database.
+- **Database**: **PostgreSQL** (hosted on Neon) for data persistence.
+- **CSS**: **Tailwind CSS** for styling and designing responsive interfaces.
+
+This starter kit enables rapid integration of these technologies to accelerate the development of secure and modern web applications.
+
+[^1]: [https://vercel.com/templates/authentication/drizzle-postgres-auth-starter](https://vercel.com/templates/authentication/drizzle-postgres-auth-starter)
+
+## Export to Mobile Applications
+
+To make the application accessible on mobile, several approaches are considered:
+
+- **Responsive Web App**: The web interface is designed to adapt to mobile screens using Tailwind CSS.
+- **Hybrid applications**: Use frameworks like **Tauri** or **ElectronJS** to package the web application as a desktop or mobile app.
+- **Native applications**: Develop native mobile apps (iOS/Android) using React Native or CapacitorJS if specific features are required.
+
+### Hybrid Applications: Tauri and ElectronJS
+
+To quickly convert our web application into mobile (or desktop) apps, we will primarily consider two hybrid solutions: **Tauri**[^2] and **ElectronJS**. These frameworks allow packaging a web application (HTML, CSS, JavaScript/TypeScript) into a native container, providing an experience close to a native app on mobile (iOS, Android) or desktop (Windows, macOS, Linux).
+
+- **ElectronJS**: A mature and widely used solution (Slack, VSCode, Discord), Electron embeds Chromium and Node.js to run the web application in a native environment. It facilitates access to system APIs but can be resource-intensive.
+- **Tauri**: More recent, Tauri uses the system's native web engine (WebView) and a Rust backend, enabling lighter and more secure applications. It supports multi-platform packaging and aims for a reduced memory footprint.
+
+Both solutions allow reusing the existing web codebase to quickly generate mobile or desktop applications, while offering the possibility to access native features if needed.
+
+[^2]: [https://v2.tauri.app/start/](https://v2.tauri.app/start/)

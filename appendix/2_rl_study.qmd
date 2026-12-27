@@ -1,0 +1,148 @@
+# Draft Study on the Mastery Score Decay Function {#sec-study-olding}
+
+::: {#exm-diff-decay-factors}
+
+## Different Decay Factors
+
+Applying the previous decay operator (@sec-kn-base-decay), we propose to visualize (@fig-mastery-decrease) the decrease of a mastery score, initialized at $1$, using different values of $\beta$ over $30$ iterations.
+
+::: {#fig-mastery-decrease}
+```{python}
+# Import libraries
+import matplotlib.pyplot as plt
+
+# 31 iterations
+iterations = 31
+initial_value = 1.0
+betas = [0.950, 0.9750, 0.98750, 0.993750, 0.9968750, 0.9984375]
+
+# Compute values for each beta
+values = {beta: [initial_value] for beta in betas}
+for beta in betas:
+    for t in range(1, iterations):
+        new_value = values[beta][-1] * beta
+        values[beta].append(new_value)
+
+# Plot the graph
+plt.figure(figsize=(7, 4))
+
+for beta in betas:
+    plt.step(range(iterations), values[beta], where='post', label=f'β = {beta}')
+
+plt.xlabel("Iteration")
+plt.ylabel("Average value")
+plt.xticks(ticks=range(iterations))
+plt.grid(True, linestyle='--', alpha=0.5)
+
+# Threshold line at 0.5
+plt.axhline(y=0.5, color='red', linestyle='--', linewidth=1)
+plt.text(x=1, y=0.51, s="Threshold 0.5", color='red', fontsize=9)
+
+# Reverse legend order for clarity
+handles, labels = plt.gca().get_legend_handles_labels()
+plt.legend(handles[::-1], labels[::-1])
+
+plt.tight_layout()
+plt.show()
+```
+
+Decrease of a mastery score using different values of $\beta$
+
+:::
+
+To better understand this decrease, we also provide the following table to show after which iteration, depending on $\beta$, the average drops below the $50\%$ threshold.
+
+| $\beta$     | Iteration after the 50% threshold |
+|:-----------:|:---------------------------------:|
+| 0.95        | 14                                |
+| 0.975       | 28                                |
+| 0.9875      | 56                                |
+| 0.99375     | 111                               |
+| 0.996875    | 222                               |
+| 0.9984375   | 444                               |
+
+For example, with $\beta = 0.95$ and each iteration representing a day, the mastery average drops below $50\%$ in 14 days. For $\beta = 0.975$, it takes 28 days.
+
+:::
+
+Essentially, with each iteration of $\beta$, such that $\beta \gets \tfrac{\beta + 1}{2}$, it seems it takes twice as long to reach the $50\%$ threshold (regardless of the threshold).
+
+This observation aligns with the theory that reviews (of the same concept) should be spaced about $2.5$ times further apart each time the user answers correctly. For example, if a user was last quizzed on a concept 2 days ago and answers correctly again, the next quiz should be scheduled in 5 days.
+
+::: {.callout-warning}
+What is this famous theory/reference? Lilith (and Jonathan) mentioned it during one of the Do Well presentations.
+:::
+
+Thus, combining this observation on the evolution of $\beta$ with the above reference, we would be interested in evolving $\beta$ with the same trend.
+
+Our previous remarks show that each value in the sequence $\beta \gets \tfrac{\beta + 1}{2}$ causes the user's average to decrease twice as slowly; which is close to the proposed theoretical value. What we want now is to find a simple mathematical law that, based on the number of days elapsed, gives the value of $\beta$ such that at each $2^k$ step, it gives the next value of $\beta \gets \tfrac{\beta + 1}{2}$.
+
+::: {.application title="From a Recursive Sequence to a Linear Function"}
+
+Let $\beta_j$ be the desired sequence of values as a function of iterations (in days) $j$, following the sequence $s_i$ such that:
+
+$$
+    \begin{cases}
+    s_1 = 0.95 \\
+    s_{n+1} = \dfrac{s_n + 1}{2} \quad \text{for all } n \in \mathbb{N}
+    \end{cases}
+$$
+
+| Iteration in days $j$ | Desired $\beta_j$ | Sequence index $i$ | $s_i$     |
+|:---------------------:|:-----------------:|:------------------:|:---------:|
+| 1                     | 0.95              | 1                  | 0.95      |
+| 2                     | 0.975             | 2                  | 0.975     |
+| 4                     | 0.9875            | 3                  | 0.9875    |
+| 8                     | 0.99375           | 4                  | 0.99375   |
+| 16                    | 0.996875          | 5                  | 0.996875  |
+| 32                    | 0.9984375         | 6                  | 0.9984375 |
+
+: Comparison of the desired $\beta$ value with the corresponding $s$ sequence value {#tbl-beta-s-correspondance}
+
+To build the correspondence with the $s$ sequence value (@tbl-beta-s-correspondance), we propose the function $f(j)$ following the same progression as the desired $\beta_j$:
+
+$$
+    f(j) = 1 - \dfrac{0.05}{j}
+$$
+
+::: {#fig-mastery-decrease}
+```{python}
+# Re-import libraries after environment reset
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define the function
+def f(j):
+    return 1 - 0.05 / (j)
+
+# Domain for j from 1 to 35
+x = np.linspace(1, 35, 500)
+y = f(x)
+
+# Discrete values for j = 2^k
+k_vals = np.arange(0, 7)  # so that 2^k <= 64, j <= 35
+j_discrete = 2 ** k_vals
+beta_vals = f(j_discrete)
+
+# Plot
+plt.figure(figsize=(7, 4))
+plt.plot(x, y, label=r"$f(j) = 1 - \dfrac{0.05}{j}$", color='blue')
+plt.scatter(j_discrete, beta_vals, color='red', zorder=5, label=r"$\beta_k = f(2^k)$")
+for j, beta in zip(j_discrete, beta_vals):
+    plt.annotate(f"{beta:.4f}", (j, beta), textcoords="offset points", xytext=(0,10), ha='center', fontsize=9)
+
+# Customization
+plt.xlabel("j")
+plt.ylabel("f(j)")
+plt.grid(True, linestyle='--', alpha=0.5)
+plt.legend()
+plt.ylim(0.94, 1.005)
+plt.xlim(.5, 35)
+
+plt.tight_layout()
+plt.show()
+```
+
+Visualization of the correspondence between $\beta$ and $f$
+
+:::

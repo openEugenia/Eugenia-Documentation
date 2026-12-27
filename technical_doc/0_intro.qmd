@@ -1,0 +1,5 @@
+# Documentation technique
+
+Dans cette section, nous reprenons les principaux éléments décrits dans la section fonctionnelle, tout en y incorporant les éléments nécessaires à la bonne conduite de l'implantation. Nous décrivons cette partie par ordre d'exécution lors de l'implantation : par exemple, aucune page ne peut être décrite, sans avoir initialiser la base de données.
+
+Cette section servira de feuille de route pour l’implémentation qui débutera à partir de *juillet 2025*. Cette partie vise aussi à mettre en commun les savoirs des différents contributeurs.

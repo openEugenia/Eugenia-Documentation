@@ -1,0 +1,100 @@
+# Database Schema
+
+``` tikz
+%%| filename: my-graph
+%%| label: fig-boring
+%%| fig-cap: "A boring Graphviz graph."
+\begin{tikzpicture}
+    % Utilisateur (User)
+    % \umlclass[x=0,y=4]{friend}{
+    %     +idUser1 : uuid \\
+    %     +idUser2 : uuid \\
+    %     +createdAt : date \\
+    % }{}
+    \umlclass[x=0,y=5]{notification}{
+        +id : uuid \\
+        +type : enum \\
+        +description : string \\
+        +link : string \\
+    }{}
+    \umlclass[x=0,y=0]{user}{
+        +id : uuid \\
+        +headNodeId : uuid \\
+        +firstname : string \\
+        +lastname : string \\
+        +email : string \\
+        +password : string \\
+        +registrationDate : date \\
+        +type: enum('user', 'agent') \\
+    }{}
+    % Noeud (Node)
+    \umlclass[x=8,y=0]{node}{
+        +id : uuid \\
+        +targetId : uuid \\
+        +target: enum('user', 'source') \\
+        +name : text \\
+        +description : text \\
+        +isAtomicKnowledge: boolean \\
+        +parentId : uuid \\
+        +scope : enum('public', 'private') \\
+        +createdAt : date \\
+        +updatedAt : date \\
+        +failedAt : date \\
+        +aging : float \\
+        +mean : float \\
+        +embed : float[] \\
+    }{}
+    % Récompense et trophée (Reward)
+    \umlclass[x=-1,y=-5]{reward}{
+        +id : uuid \\
+        +name : string \\
+        +description : string \\
+        +minKnowledges : int \\
+        % +isPersonal : bool
+    }{}
+    % Source de connaissance (Source)
+    \umlclass[x=7,y=7]{source}{
+        +id : uuid \\
+        +headNodeId : uuid \\
+        +title: string \\
+        +description : string \\
+        +info : json \\
+        % +isPersonal : bool
+    }{}
+    % Discussion (Discussion)
+    \umlclass[x=8,y=-7]{discussion}{
+        +id : uuid \\
+        % +type : enum \\
+        +userId : uuid \\
+        +nodeId : uuid \\
+        +scope : enum('private', 'public') \\
+        +createdAt : date
+    }{}
+    % Message (Message)
+    \umlclass[x=5,y=-13]{message}{
+        +id : uuid \\
+        +discussionId : uuid \\
+        +userId : uuid \\
+        +type : enum('text', 'extractions', 'atomic', 'source') \\
+        +content : json \\
+        +createdAt : date \\
+        +parentId: uuid
+    }{}
+    % Associations
+    %\umlassoc[]{user}{friend}
+    \umlassoc[arg1=friend, mult1=0..*, mult2=0..*, angle1=-150, angle2=150, loopsize=3cm]{user}{user}
+    \umlassoc[mult1=0..*, mult2=0..*]{user}{reward}
+    \umlassoc[mult1=1, mult2=0..*]{user}{notification}
+    \umlassoc[mult1=1, mult2=0..*]{user}{node}
+    \umlassoc[mult1=1..*, mult2=1]{node}{source}
+    \umlassoc[mult1=1..*, mult2=1..*]{user}{source}
+    \umlassoc[mult1=0..*, mult2=1]{node}{node}
+    \umlassoc[mult1=1, mult2=1..*]{discussion}{message}
+    \umlassoc[mult1=1, mult2=0..*]{user}{message}
+    \umlassoc[mult1=0..*, mult2=0..*]{user}{discussion}
+    \umlassoc[mult1=1, mult2=0..*]{node}{discussion}
+    \umlassoc[mult1=0..*, mult2=1, angle1=-150, angle2=150, loopsize=3cm]{message}{message}
+    
+    % Discussions : targetType peut être Knowledge, Wiki, Source, Category
+\end{tikzpicture}
+```

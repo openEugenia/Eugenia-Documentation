@@ -1,0 +1,11 @@
+# Présentation de l'équipe {#sec-team}
+
+**Rashmi Rangarajan** est chercheuse postdoctorale à la Haute École Pédagogique de Lausanne (Suisse), spécialisée en éducation inclusive, transitions scolaires et méthodes de recherche participatives et créatives. Elle possède une solide expérience internationale (Suisse, Inde, Australie, France) dans la recherche-action, l’accompagnement des enfants à besoins éducatifs particuliers, la santé mentale à l’école et la promotion de l’équité éducative. Son parcours croise psychologie, droits humains et pédagogie, avec de nombreuses publications et interventions dans des contextes académiques et associatifs.
+
+Page et CV : <https://rashmi-rangarajan.com>
+
+**Hugues Wattez** est chercheur postdoctoral en informatique et intelligence artificielle, spécialisé en programmation par contraintes, optimisation, apprentissage par renforcement et développement de logiciels open-source. Il a mené des recherches au sein de laboratoires reconnus (LIX, CRIL, LGI2A) et collaboré avec l’industrie sur des moteurs de recommandation. Il possède une expertise avancée en IA, algorithmique, cybersécurité, réseaux et pédagogie universitaire, avec de nombreuses publications scientifiques et contributions logicielles.
+
+Page et CV : <https://hwattez.github.io>
+
+À eux deux, Rashmi et Hugues couvrent l’ensemble des défis techniques, scientifiques, éthiques et éducatifs du projet Eugenia, de la conception pédagogique à l’architecture logicielle avancée. Leur complémentarité permet d’aborder aussi bien les enjeux humains et inclusifs que les aspects technologiques et innovants du projet. Une équipe de contributeurs bénévoles (philosophie, développement, cybersécurité, économie, etc.) vient renforcer cette expertise multidisciplinaire.

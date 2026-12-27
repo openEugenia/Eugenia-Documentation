@@ -1,0 +1,39 @@
+/* .dataframe {
+    display: inline-block;
+}
+.dataframe td {
+    vertical-align: middle;
+    text-align: right;
+}
+tbody tr:hover {background: rgba(66, 165, 245, 0.2);} */
+
+.theorem {
+  border-left: 5px solid;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  border-radius: 0.5rem;
+}
+
+.theorem-title {
+  font-weight: 600;
+  font-variant: small-caps;
+  margin-bottom: 0.6rem;
+}
+
+.definition.theorem {
+  border-color: #9b59b6;
+  background-color: #f8f2fb;
+}
+
+.definition .theorem-title {
+  color: #6c3483;
+}
+
+.example.theorem {
+  border-color: #6ab659;
+  background-color: #f3fbf2;
+}
+
+.example .theorem-title {
+  color: #448334;
+}

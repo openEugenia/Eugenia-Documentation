@@ -1,0 +1,71 @@
+---
+number-sections: true
+---
+
+# General overview {.unnumbered}
+
+The {{< var openE >}} project is an *educational* and *social* platform that combines *knowledge*, *learning*, and *artificial intelligence*. The project can be described along two dimensions: a personal dimension, where users build and reinforce their knowledge base; and a social dimension, where users connect with others based on shared knowledge.
+
+On a more technical level, the project aims to invite users into the next generation of the internet (approaching current definitions of *Web 3.0*): a connected space where we are no longer subject to a centralized server holding all our information, and where users retain full sovereignty over their data. In this application, which embraces the decentralized web movement, users connect with their contacts through a *peer-to-peer* system and are supported by an ethical, non-intrusive artificial intelligence.
+
+{{< var openE >}} is an **open-source** project that seeks to promote several philosophies and ethics, maintaining a strong connection to the noble pursuit of knowledge. When an application handles data as sensitive as an individual's knowledge base, it must not use this data for commercial purposes, and the individual should always feel free and in control of their experience.
+
+## Knowledge base {#sec-base-connaissance}
+
+In the personal dimension, users construct their *knowledge base*. A knowledge base is a database made up of individual pieces of knowledge, each extracted from a source. Users' sources are diverse: they can extract knowledge from articles, books, web pages, and in various formats such as plain text, PDF, image, audio, or video. To reduce the repetitive task of extracting knowledge, {{< var eugenia >}}—the user's *personal agent* built on artificial intelligence algorithms—automatically suggests relevant knowledge extracted from sources provided by the user.
+
+A user is associated with a knowledge base. This knowledge base corresponds to a table in a database, one of whose attributes is the extracted knowledge. Each piece of knowledge is linked to a source, described below, as well as other attributes, including the level of mastery.
+
+### Extraction from the user's source {#sec-source-connaissances}
+
+Users may wish to extract knowledge from various document sources. Knowledge may appear in a text document: a scientific article or academic lecture in PDF format, a Wikipedia page or any other website; an image containing text (e.g., an excerpt from a book), a presentation slide; or an audio or video document via transcription.
+
+Extracting data can be a heavy burden for the user. {{< var eugenia >}}, thanks to its understanding of natural language and other document types, can offer users the ability to extract the various pieces of knowledge they wish to preserve in their knowledge base.
+
+### Extension of sources by {{< var eugenia >}} {#sec-source-connaissances-etendues}
+
+From the user's documentation source, each piece of knowledge can be expanded. {{< var eugenia >}} can suggest additional sources to the user, who can accept them if relevant to the new knowledge, or reject them if not. This option is resource-intensive and will likely be offered sparingly.
+
+## Knowledge reinforcement {#sec-renf-connaissance}
+
+Still within this personal dimension, after submitting knowledge, users who wish to preserve it in their knowledge base may also want to reinforce it in their memory. For this, {{< var eugenia >}} can methodically quiz users on knowledge they have not yet mastered. In this model, knowledge that the user seems to have a better grasp of will not be reinforced as often as knowledge that is less well mastered.
+
+Each piece of knowledge, linked to a user, is associated with a *score* indicating the level of mastery. This score can be seen as a number ranging from $0$ to $1$, where a score close to $0$ indicates low mastery and a score close to $1$ indicates high mastery. This score is regularly updated using two methods: verification of mastery and aging of knowledge over time.
+
+### Knowledge assessment
+
+Users may wish to check their mastery of all or part of their knowledge base at any time. To do so, they can begin a knowledge reinforcement session by initiating a discussion on the desired topic with {{< var eugenia >}}. From the selected topic, the agent asks questions about knowledge that users are likely less familiar with, helping to refresh their mastery and assess progress.
+
+For a given piece of knowledge, the assistant asks the user a question, the answer to which, denoted $r$, is expected and corresponds to the knowledge. Recall that each piece of knowledge is associated with a mastery score, denoted $s$ (where $0 \le s \le 1$). The user provides their answer, denoted $r'$. The assistant compares the user's answer $r'$ to the expected answer $r$ and, based on this comparison, calculates a new mastery score $s'$, as well as a semantic analysis showing the differences between the user's answer and the expected answer. This requires more detailed expertise in updating the mastery score, but for example, the current score could be updated as follows: $$s = \frac{s + s'}{2}$$
+This gives equal weight to historical mastery and the latest assessment. If the latest assessment is poor, the user will soon be asked to test their knowledge again. Otherwise, the score improves and {{< var eugenia >}} will prioritize other areas of knowledge with lower scores before returning to this area, which is now better mastered.
+
+### Knowledge aging
+
+Another factor affecting the mastery score is *time*. Again, this part requires more detailed expertise. Currently, we can imagine a knowledge aging factor, denoted by $f$ (where $0 \le f \le 1$). Periodically, the knowledge mastery score $s$ would be impacted by the aging factor, as follows: $$s = s \cdot f$$
+$f$ would also evolve over time and with the number of correct answers provided for this knowledge: the more stable the mastery of a piece of knowledge appears to be over time, the less aging is necessary.
+
+## Social network {#sec-reseau-social}
+
+In the more community-oriented dimension, {{< var eugenia >}} can match users based on the similarity of their knowledge. Thus, users can connect with others who have overlapping knowledge, expanding their knowledge base with insights from others.
+
+### Scope of a user's knowledge {#sec-type-connaissance}
+
+Individually, each user is free to declare their new knowledge as *public* or *private*. Private knowledge only appears within the user's restricted context and no other user can access it, not even the agent through its user knowledge base matching algorithm. If the user wishes to make a piece of knowledge public, it will be accessible from the outside world: other users and {{< var eugenia >}}.
+
+### Community aspects {#sec-aspect-communautaire}
+
+Once the scope of knowledge has been defined by users, {{< var eugenia >}} can match users by comparing the public part of their knowledge bases and observing intersections. It is not only interesting to extract intersections of knowledge, but also to suggest what complementary knowledge users can offer each other: if two users have a certain amount of knowledge in common, then their complementary knowledge may also be of mutual interest.
+
+### Knowledge sharing {#sec-partage-connaissance}
+
+Like existing social networks, we can imagine a feed of the latest knowledge acquired or reinforced by users connected to oneself, as suggested by {{< var eugenia >}}. This feed also displays suggestions for new links with other users, as well as suggestions for knowledge that may be of interest.
+
+A rewards or trophy system could also be envisioned. This system would encourage users to regularly review their knowledge. These rewards would complement the global news feed.
+
+### Improvement of knowledge and sources {#sec-amelioration-connaissances}
+
+Another strength of this community aspect is the reinforcement of knowledge itself. The user alone, even with the help of their agent, is not always sufficient to verify the knowledge stored in their knowledge base. Thus, another aspect of the community would be to continuously improve knowledge, as it can be altered by individual biases or, simply, by time. Other users would thus be an additional force for strengthening both the knowledge and the sources. Just as Wikipedia allows with its articles, this would give rise to versioning of knowledge. A user would be able to modify a piece of knowledge, creating an alert for other users who also have this knowledge and allowing them to accept or reject the update.
+
+### Virtual users interpreted by {{< var eugenia >}} {#sec-utilisateurs-virt}
+
+The idea of what a user is, within the community spirit of {{< var eugenia >}}, could gain a level of abstraction. Currently, we have only introduced human users in connection with their knowledge base. We can also imagine *virtual users*. These virtual users would also be associated with a knowledge base, representing a specific domain or subdomain of the knowledge offered by the platform. These virtual users could be authors, historical figures, or entities that also represent knowledge in the same way (for example, a library, as proposed in @sec-biblio). Just as human users can communicate with each other, we could offer the possibility of communicating with these virtual users to ask them about their knowledge. These users would be interpreted by {{< var eugenia >}} to create the interface between these user abstractions.

@@ -1,0 +1,9 @@
+_*
+env
+*ipynb
+.DS_Store
+
+/env/
+/.quarto/
+**/*.quarto_ipynb
+**/*_files/

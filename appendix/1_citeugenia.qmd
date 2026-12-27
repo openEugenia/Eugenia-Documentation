@@ -1,0 +1,102 @@
+# Cit'eugenia : extension d'Eugenia avec la bibliothèque de la CiuP {#sec-communauté}
+
+## Introduction
+
+Après cette introduction à {{< var eugenia >}} et avant de rentrer dans les détails plus fonctionnels et techniques du projet, nous proposons, dans cette section, d'argumenter sur la pertinence de créer le projet {{< var citeugenia >}}.
+
+### Un projet en lien avec la philosophie de la {{< var ciup >}}
+
+Le format de cette section respecte le formulaire sous forme de questions/réponses pour soumettre un projet {{< var fir >}} (*Fonds d'Initiatives Résidentes*).
+
+### Discussion à propos de *bibliothèque augmentée* {#sec-biblio}
+
+Le *26 juin 2024*, une discussion, réunissant responsables et résidents de la {{< var ciup >}}, a pris place à propos d'innovations pouvant mettre en valeur la *bibliothèque centrale* de la {{< var ciup >}}. Cette discussion se focalisait notamment sur une réalité où les étudiants, pour accéder à l'information, ont beaucoup plus recours à des moteurs de recherche qu'aux livres ou la documentation de la bibliothèque. Cette fracture est notamment liée au fait que les données sont indexées très efficacement par ces moteurs de recherche, accessible par une  requête minimaliste, plutôt qu'à la lecture d'un livre dont l'obtention de l'information n'est pas une certitude. Cette fracture est amplifiée avec l'avènement d'*intelligence artificielle générative* (tel que *ChatGPT*). En élément de possible réponse à cette problématique, le projet {{< var citeugenia >}} se chargera de proposer une possible solution où une entité, comme la bibliothèque, pourrait être considérée comme un utilisateur virtuel de l'espace social d'{{< var eugenia >}} et, en tant qu'utilisateur, serait associé à sa large quantité de connaissances (sa documentation et toutes les méta-données associées). Ainsi, en tant qu'utilisateur virtuel, celui-ci pourrait être consultable sous forme de discussion où la bibliothèque serait interprétée par {{< var eugenia >}}. De plus amples explications sur ces utilisateurs virtuels sont proposées dans la section @sec-utilisateurs-virt.
+
+### Des idées en lien avec la communauté {{< var dowell >}}
+
+En lien avec un groupe existant au sein de la {{< var ciup >}}, {{< var dowell >}}, nous pouvons imaginer une collaboration entre les enseignements prodigués par ses membres (sur l'état de l'art des applications existantes dans les domaines, par exemple, de la *mémorisation*, de l'*apprentissage d'une langue* ou de la *prise de note*) et une prise en compte applicative au sein du groupe {{< var citeugenia >}}.
+
+## Dossier pour le projet {{< var citeugenia >}} : mise en relation {{< var fir >}}, {{< var ciup >}} et {{< var eugenia >}} {#sec:description_fir}
+
+### Questions/réponses
+
+**Date de réalisation envisagée**  
+L'activité du groupe {{< var citeugenia >}} débutera dès le début du mois d'avril.
+
+**Lieu de réalisation**  
+{{< var citeugenia >}} prendra place à la {{< var ciup >}}.
+
+**Montant demandé**  
+Pour couvrir des frais informatiques et d'appels à des services d'intelligence artificielle (par exemple *OpenAI* ou *MistralAI*) pour les utilisateurs/résidents de la {{< var ciup >}} et de la *bibliothèque centrale*, le montant souhaité serait de 1500 euros. Il est difficile d'estimer, a priori, le montant de ces requêtes ; nous ferons en sorte d'être le plus modéré possible et d'implémenter des fonctions permettant une réelle mise en production.
+
+**Nombre de personnes impliquées aujourd'hui dans l'organisation du projet**  
+L'ensemble des auteurs de ce document, soient neuf personnes.
+
+**Nombre de résidents porteurs du projet**  
+Parmi ces neuf membres, six sont actuellement résidents à la {{< var ciup >}}.
+
+**Nombre de maisons impliquées**  
+Ces six résidents de la {{< var ciup >}} résident dans cinq maisons différentes.
+
+**Descriptif (Qu'allez-vous réaliser? Quelles seraient les activités, des éléments de programme de votre projet?)**
+
+Avant de présenter le projet et la communauté que représenterait {{< var citeugenia >}}, nous proposons une description de ce qu'{{< var eugenia >}} est dans son idée initiale.
+
+{{< var eugenia >}} est une plateforme *éducative* et *sociale* mêlant les *connaissances*, l'*apprentissage* et l'*intelligence artificielle*. Le projet peut se définir en deux dimensions : une dimension personnelle où l'utilisateur constitue sa base de connaissances et les renforce au sein de sa mémoire ; une dimension sociale où l'utilisateur peut se rapprocher d'autres utilisateurs en lien avec ses connaissances.
+
+Dans la dimension personnelle, l'utilisateur constitue sa *base de connaissances*. Une base de connaissances est une base de données composées de connaissances où chacune d'entre elles a été extraite depuis une source. Les sources de l'utilisateur sont diverses : il peut extraire des connaissances depuis un article, un livre, une page internet, ..., et sous différents formats : texte brut, document *pdf*, image, audio, ou vidéo. Dans le but de réduire la tâche redondante d'extraire les connaissances depuis une source, {{< var eugenia >}} -- l'*assistant artificiel* de l'utilisateur basé sur différents algorithmes d'intelligence artificielle, propose automatiquement les connaissances pertinentes extraites depuis la source proposée par l'utilisateur.
+
+Toujours dans cette dimension personnelle, l'utilisateur, après avoir soumis les connaissances qu'il souhaite pérenniser dans sa base de connaissances, souhaite aussi renforcer ces connaissances au sein de sa mémoire. Dans cette nouvelle action, {{< var eugenia >}} est capable d'interroger méthodiquement les connaissances que l'utilisateur ne maîtrise pas encore entièrement. Dans ce schéma, une connaissance que l'utilisateur semble mieux maîtriser ne sera pas aussi souvent renforcée qu'une connaissance moins bien maîtrisée.
+
+Dans la dimension communautaire, {{< var eugenia >}} est capable de mettre en correspondance les utilisateurs par proximité de leurs connaissances. Ainsi, un utilisateur de cet outil est capable de créer un lien avec d'autres utilisateurs ayant une intersection de connaissances avec lui, permettant ainsi d'étendre sa base de connaissances avec celles des autres utilisateurs.
+
+{{< var citeugenia >}} a pour ambition de rassembler une communauté active de contributeurs et utilisateurs de cet outil à l'échelle de la *Cité Universitaire Internationale de Paris* et des différentes maisons, domaines de connaissances et cultures. Ce groupe permettra d'agrémenter cette idée initiale, aider à l'implémentation de nouvelles idées innovantes et faire fructifier cet outil en essayant de trouver son utilité à travers les différentes expertises et nécessités académiques de ses membres. Ce groupe sera animé par différentes sessions (entre hebdomadaires et mensuelles) d'échanges, de tutoriel d'utilisation de l'outil et de propositions d'améliorations de celui-ci.
+
+{{< var citeugenia >}} se focalisera particulièrement sur un sujet ayant invité à une discussion le *26 juin 2024*. Cette discussion, réunissant résidents et personnels de la {{< var ciup >}}, a pris place à propos d'innovations pouvant mettre en valeur la *bibliothèque centrale* de la {{< var ciup >}}. Cette discussion se focalisait notamment sur une réalité où les étudiants, pour accéder à l'information, ont beaucoup plus recours aux moteurs de recherche qu'aux livres ou la documentation d'une bibliothèque. Cette fracture est notamment liée au fait que les données sont indexées plus efficacement par ces moteurs de recherche, accessible par une  requête minimaliste, plutôt qu'à la lecture d'un livre dont l'obtention de l'information n'est pas une certitude. Cette fracture est amplifiée avec l'avènement de l'*intelligence artificielle générative* (tel que *ChatGPT*). En élément de possible réponse à cette problématique, le groupe {{< var citeugenia >}} pourra proposer une solution où une entité, comme la bibliothèque, pourrait être considérée comme un utilisateur virtuel de l'espace social d'{{< var eugenia >}} et, en tant qu'utilisateur, serait associé à sa large quantité de connaissances (sa collection d'ouvrages et les méta-données associées). Ainsi, en tant qu'utilisateur virtuel, celui-ci pourrait être consultable sous forme de discussion où la bibliothèque serait interprétée par {{< var eugenia >}}. Au même titre que la *bibliothèque centrale*, nous pouvons aussi mentionner les autres bibliothèques de la {{< var ciup >}}.
+
+Enfin, et en lien avec un groupe existant, {{< var dowell >}}, il est possible d'imaginer une collaboration entre les enseignements prodigués par ses membres (sur l'état de l'art des applications existantes dans les domaines, par exemple, de la *mémorisation*, de l'*apprentissage d'une langue* ou de la *prise de note*) et une prise en compte applicative au sein du groupe {{< var citeugenia >}}.
+
+**Objectif (Pourquoi voulez-vous réaliser ce projet? A quelle valeur renvoie-t-il? Par exemple : proposer un nouveau service, proposer de nouvelles occasions de rencontres inter maison, faire découvrir un mode d'expression ou un art méconnu...)**
+
+Du point de vue de l'outil,  l'objectif serait de rassembler une communauté de résidents, naturellement intéressés par le domaine des connaissances, dont le souhait serait de construire et renforcer leur propre base de connaissances, adaptée, parmi d'autres domaines, à leurs besoins académiques. Par le biais de la mise en relation des bases de connaissances proches (la partie réseau social), les résidents pourraient ainsi correspondre avec leurs pairs académiques ainsi qu'étendre leurs connaissances.
+
+Dans l'idée de pair académique, la bibliothèque centrale, associé à la partie réseau social en tant qu'utilisateur virtuel, serait considérée comme l'un de ces pairs et permettrait de créer un pont plus clair entre les utilisateurs/résidents de la {{< var ciup >}} et les connaissances contenus dans les différents ouvrages physiques et immatériels de ce lieu : par le procédé de mise en correspondance des connaissances proches (entre utilisateur et bibliothèque) ainsi que par le procédé de discussion libre avec cette entité virtuelle.
+
+Du point de vue de {{< var citeugenia >}}, cette communauté pourrait regrouper ces mêmes personnes soucieuses d'apporter leurs expériences personnelles de l'outil pour, ainsi, apporter de nouvelles idées pouvant le rendre plus générique et adapté à un large public.
+
+Ainsi, ces points de vue s'inscrivent dans les valeurs de la {{< var ciup >}} -- l'échange entre résidents, le partage des savoirs et l'enrichissement mutuel -- tout en expérimentant une manière innovante de se rapprocher et créer un plus fort lien avec la bibliothèque centrale.
+
+**Public Visé**
+
+Le projet vise notamment (et non seulement) une population académique et inclus, ainsi, l'ensemble des résidents de la {{< var ciup >}} : étudiant·e·s, doctorant·e·s et chercheurs·euses de différentes disciplines, et plus largement toute personne sensible au monde des connaissances. 
+%L'objectif du groupe {{< var citeugenia >}} est de créer une communauté diversifiée où chaque membre peut contribuer selon son expertise et ses besoins académiques.
+
+**Impact sur le campus (C'est le critère principal de la commission d'attribution des subventions! En quoi votre projet peut avoir des retombées positives sur les résidents? sur la Cité en général? ou de manière plus large? (la ville...))**
+
+Le projet {{< var citeugenia >}} pourrait avoir différents impacts sur la {{< var ciup >}}. L'un d'entre eux, en lien avec le souhait d'améliorer l'apprentissage et le partage des connaissances, faciliterait la gestion et la pérennisation des apprentissages académiques des résidents, tout en proposant de nouvelles connexions entre eux par le biais de leurs domaines de connaissances. Cet outil pourrait, aussi, fortement valoriser les documents et connaissances au sein de la *bibliothèque centrale* (ainsi que les autres bibliothèques de la {{< var ciup >}}).
+
+De manière plus large, si ce concept réussit à prendre forme à l'échelle de l'écosystème de la {{< var ciup >}}, celui-ci pourrait s'externaliser et s'étendre à toute communauté souhaitant acquérir et échanger dans le monde des connaissances. Cet élargissement des horizons pourraient aussi s'appliquer aux bibliothèques extérieures.
+
+**Moyens mis en œuvre (Comment pensez-vous pouvoir mettre en place ce projet en dehors de l'attribution de la subvention de la Cité internationale? Quelles sont les démarches que vous avez déjà entreprises? Moyens humains : pourquoi pensez-vous être qualifié(e) pour mener ce projet (vos études, expériences précédentes...), moyens matériels : avez-vous engagé des démarches? (demandes de salles...),  )**
+
+En dehors de la subvention que la {{< var ciup >}} pourrait proposer pour subvenir aux besoins informatiques et du prêt de salles pour exposer, le projet {{< var citeugenia >}} possède différents moyens de se concrétiser. Les principaux moyens dont a besoin ce groupe sont les idées et les capacités d'implémentation de ces idées. Au sein de ce groupe déjà constitué et extensible lors des futures communications, les idées sont déjà nombreuses. Nous sommes une équipe ayant les moyens et les connaissances académiques et professionnelles pour implémenter des outils informatiques, accompagnée par des connaissances sur l'état de l'art de ce que nous propose actuellement l'intelligence artificielle et le domaine de l'éducation. La diversité des notions que possède l'équipe actuelle permet aussi, et notamment, de prévoir des cas d'usages élargis de l'outil.
+
+**Moyens de communication envisagés (Comment pensez-vous communiquer sur votre projet? Supports web? (site, page Facebook...), supports papier (flyers, affiches), permanence? )**
+
+Un premier moyen de communication, qui semble central entre les résidents de la {{< var ciup >}}, serait les différents canaux de conversations liés à l'application *WhatsApp*. Ceux-ci pourront servir, dans un premier temps, à faire connaître la communauté {{< var citeugenia >}} ainsi qu'un groupe (*WhatsApp*) qui lui sera dédié. Les rencontres régulières (entre hebdomadaires et mensuels) seraient aussi un bon moyen de communication, permettant démonstrations, tutoriels et partages d'idées. Nous pouvons aussi imaginer la distribution de flyers avec des *QR-codes* uniques, donnant un accès privilégier à l'application et créant un lien direct entre l'utilisateur et la bibliothèque centrale. D'autres activités pourraient être intéressantes à imaginer au sein même de la bibliothèque.
+
+**Partenariats financiers ou non financiers (Quels pourraient être vos partenaires? Qui pourrait le financer (partenaires financiers) et qui pourrait y être associé (partenaires non financiers), quelles démarches avez-vous entamées? Un projet multi partenarial sera toujours plus apprécié!)**
+
+Actuellement, nous pouvons compter sur un partenaire non-financier : Anthony Pruvost, président de *Digistart* et *Woopets* -- le site communautaire pour animaux de compagnie le plus consulté en France. La large expertise de cet entrepreneur dans le monde de l'internet nous sera accessible tout au long du développement du projet.
+
+**Modalité d'évaluation (Une fois que votre projet aura eu lieu, vous pouvez envisager des indicateurs chiffrés comme nombre de participants, nombre de lieux, d'articles de presse ou non chiffrés)**
+
+L'évaluation se fera de manière continue grâce aux métriques intégrées dans la plateforme, permettant ainsi d'ajuster et d'améliorer l'outil selon les besoins : le nombre d'utilisateurs, le nombre de requêtes et de connaissances ajoutées (notamment en lien avec la bibliothèque centrale) et l'évolution des scores de maîtrise des connaissances.
+
+Au sein de la bibliothèque, nous pourrions aussi essayer d'observer une augmentation de la fréquentation et, plus précisément, de la consultation des ouvrages la composant (physiquement ou en ligne).
+
+Enfin, nous pourrons aussi extraire des données depuis le groupe composant {{< var citeugenia >}} : les retours d'expériences, les idées proposées et les accomplissements mettant en lien l'outil et la bibliothèque.
+
+### Budget prévisionnel {#sec:budget_prev}
+
+![](../fig/BUDGET PREVISIONNEL MODELE.pdf){width=100% height=480px}

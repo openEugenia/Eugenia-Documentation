@@ -1,0 +1,42 @@
+# Philosophy and Ethics {#sec-philosophy-ethics .unnumbered}
+
+The {{< var openE >}} project is guided by a set of core philosophies and ethical principles:
+
+## 1. Education and Empowerment
+
+{{< var openE >}} is fundamentally an *educational* and *social* platform. It empowers users to build, reinforce, and share their knowledge, supporting both personal growth and collective learning. The platform is designed to foster curiosity, critical thinking, and lifelong learning.
+
+## 2. Dual Dimensions: Personal and Social
+
+The project operates along two complementary dimensions:
+
+- **Personal**: Each user constructs and strengthens their own knowledge base, supported by intelligent tools that facilitate learning and memory reinforcement.
+- **Social**: Users connect and collaborate based on shared or complementary knowledge, creating a network for exchange and mutual enrichment.
+
+## 3. Decentralization and Data Sovereignty
+
+{{< var openE >}} embraces the principles of the decentralized web (*Web 3.0*), moving away from centralized servers and giving users full sovereignty over their data. Users connect via *peer-to-peer* systems, ensuring that personal knowledge remains under their control and is not exploited for commercial gain.
+
+## 4. Open Source and Transparency
+
+The project is **open-source**, promoting transparency, collaboration, and community-driven development. Anyone can audit, contribute to, or adapt the platform, ensuring that its evolution serves the interests of its users and the broader public good.
+
+## 5. Ethical Artificial Intelligence
+
+Artificial intelligence within {{< var openE >}} is designed to be ethical and non-intrusive. AI acts as a supportive agent—never as an authority—respecting user autonomy, privacy, and consent at all times.
+
+## 6. Respect for Privacy and Non-Commercial Use
+
+Handling sensitive knowledge data requires the highest ethical standards. {{< var openE >}} commits to:
+
+- Never using personal knowledge data for commercial purposes.
+- Ensuring users always feel free, respected, and in control of their experience.
+- Providing clear choices regarding the visibility and sharing of knowledge.
+
+## 7. Commitment to the Pursuit of Knowledge
+
+The project maintains a strong connection to the noble pursuit of knowledge, valuing accuracy, openness, and the continuous improvement of both individual and collective understanding.
+
+---
+These principles form the ethical foundation of {{< var openE >}}, guiding all technical and social aspects of the platform.
+
