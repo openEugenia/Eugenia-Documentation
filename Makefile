@@ -4,6 +4,9 @@ preview:
 render:
 	quarto render
 
+publish:
+	quarto publish gh-pages
+
 pdf:
 	quarto render --to pdf
 
